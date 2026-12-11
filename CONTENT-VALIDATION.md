@@ -51,6 +51,6 @@ The automated checks do not replace author review. They verify structure and pub
 - [ ] Any upgraded claim has a recorded source.
 - [ ] No confidential or institutional data is present.
 - [ ] Illustrative artifacts remain labelled.
-- [ ] README public URL updated after deployment.
+- [x] README public URL updated after deployment.
 
 **Reviewed by:** ____________________  **Date:** ____________

@@ -13,7 +13,9 @@
 | Browser | Google Chrome 158.0.8127.109 (headless, DevTools Protocol) |
 | Preview server | `node scripts/serve.mjs` on `http://127.0.0.1:4173/` |
 | Git | 2.56.1.windows.2 at `C:\Program Files\Git\cmd` (absolute path works; this process's inherited PATH is stale) |
-| GitHub CLI | Not installed (`gh` absent; no token/remote configured) |
+| GitHub CLI | Not installed system-wide; the deployment used a temporary repository-scoped SSH deploy key |
+| Public URL | https://ericshy-beep.github.io/2026-data-to-impact/ |
+| Repository | https://github.com/ericshy-beep/2026-data-to-impact |
 | Build | `node scripts/build.mjs` — 7 files, 140.1 KB uncompressed |
 
 ### Environment verification — 11 December 2026
@@ -22,7 +24,7 @@
 - A temporary `git init` → `git add` → `git commit` smoke test succeeded (commit `a57e467`).
 - Global configuration includes user identity, `init.defaultbranch`, `core.longpaths`, `core.autocrlf`, `credential.helper=manager`, `fetch.prune` and `push.autosetupremote`.
 - The machine PATH contains `C:\Program Files\Git\cmd`, but the running OpenCode service started at 18:33:45, before Git's installer created `git.exe` at 18:42:50. Its child shells therefore inherit a PATH without Git. Rebuilding PATH from the machine/user registry values makes `git` resolve.
-- The project is now initialized as a local Git repository on `main` with an initial commit. No remote is configured and `gh` is absent, so nothing has been pushed or published.
+- The project is initialized as a local Git repository on `main`, pushed to the public `origin`, and published through GitHub Actions. A temporary repository-scoped SSH deploy key was used for the push; it is removed after the final documentation commit.
 
 ## Static suite
 
@@ -127,9 +129,17 @@ dist/
 
 All asset paths are relative, so the build works at a repository subpath or a custom domain.
 
+## Deployment verification
+
+- Repository: `https://github.com/ericshy-beep/2026-data-to-impact` (public).
+- Pages source: **GitHub Actions**.
+- Workflow run #1: **build 9s, deploy 11s, completed successfully**.
+- Live site: `https://ericshy-beep.github.io/2026-data-to-impact/` (HTTP 200).
+- Live smoke check: correct title, content model ready, five chapters rendered, no horizontal overflow on desktop, and no site console errors (only browser-extension policy messages).
+- Push used a temporary repository-scoped SSH deploy key with write access. The key and its local private key are removed after the final documentation commit.
+
 ## Known limitations
 
-- **Public URL is pending.** Git 2.56.1 is installed at `C:\Program Files\Git\cmd`, globally configured, and a temporary init/add/commit smoke test succeeded. The running OpenCode process started at 18:33 before Git was installed at 18:42, so its inherited PATH lacks the Git directory; invoke `C:\Program Files\Git\cmd\git.exe`, refresh PATH, or restart OpenCode. `gh` is not installed, no GitHub token is present and no remote is configured, so the site was not published.
 - The full narrative is rendered by JavaScript. A `<noscript>` block lists the five chapters and their scope; the complete chapters and interactions require JavaScript.
 - Automated browser checks were run in Chrome only. Firefox and Safari were not available for automated testing; the implementation uses widely supported APIs with fallbacks.
 - Google Fonts is an external request. If it is blocked, the system fallbacks (Georgia / system sans / monospace) remain readable.

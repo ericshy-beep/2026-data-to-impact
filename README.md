@@ -4,7 +4,10 @@ An interactive, editorial year-in-review by **Eric Shynnier**, built for the **H
 
 The experience follows five movements — Research, Innovation, Artificial Intelligence, Quality Assurance and Beyond Work — through a dark graphite, gold-and-cyan editorial interface. It is a standalone static site with no framework, no build-time dependency and no tracking.
 
-> **Public URL:** pending publication. Add the GitHub Pages URL here after the first deployment.
+> **Live site:** https://ericshy-beep.github.io/2026-data-to-impact/
+> **Repository:** https://github.com/ericshy-beep/2026-data-to-impact
+
+Published on 11 December 2026 via GitHub Actions and GitHub Pages.
 
 ## Preview
 
@@ -163,8 +166,8 @@ Do not edit files inside `dist/` by hand. The production build is included for s
 - [x] Test suite passes (`node scripts/test.mjs`).
 - [x] Build succeeds (`node scripts/build.mjs`).
 - [x] `dist/` contains `index.html`, `.nojekyll`, `assets/`.
-- [ ] Pages source is set to GitHub Actions (or the chosen branch/folder).
-- [ ] Public URL added to the top of this README.
+- [x] Pages source is set to GitHub Actions.
+- [x] Public URL added to the top of this README.
 - [x] Automated content audit completed; author sign-off is the remaining step.
 - [x] Automated desktop/mobile checks completed in Chrome; real-device spot-check remains recommended.
 - [ ] Spot-check the live page on a desktop and a real phone.

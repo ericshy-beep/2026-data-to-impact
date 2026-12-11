@@ -25,6 +25,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ### Notes
 
+- Published to GitHub Pages on 11 December 2026: https://ericshy-beep.github.io/2026-data-to-impact/
+- Source repository: https://github.com/ericshy-beep/2026-data-to-impact
 - Specific dates, volumes, findings and outcomes remain **pending validation**; no achievement, metric or date about the author's work has been estimated or invented. The labelled judgment exercise contains a fictional citation for teaching purposes.
 - No institutional data, confidential records, analytics or trackers are included.
 
