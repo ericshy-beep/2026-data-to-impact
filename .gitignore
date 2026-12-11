@@ -1,0 +1,10 @@
+# Local tooling
+node_modules/
+test-artifacts/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

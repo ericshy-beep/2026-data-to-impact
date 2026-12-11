@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="raulTitle raulDesc">
+  <title id="raulTitle">Raul, the Rottweiler</title>
+  <desc id="raulDesc">An editorial profile illustration of a Rottweiler in warm gold and cyan line work on a dark graphite ground.</desc>
+  <defs>
+    <radialGradient id="bg" cx="46%" cy="36%" r="74%">
+      <stop offset="0" stop-color="#1b1b1d"/>
+      <stop offset="0.6" stop-color="#111214"/>
+      <stop offset="1" stop-color="#090a0b"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#d8b56b" stop-opacity="0.15"/>
+      <stop offset="0.62" stop-color="#d8b56b" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#d8b56b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0.2" y1="0.1" x2="0.9" y2="0.9">
+      <stop offset="0" stop-color="#2a2520"/>
+      <stop offset="0.55" stop-color="#1c1b1a"/>
+      <stop offset="1" stop-color="#121315"/>
+    </linearGradient>
+    <linearGradient id="earFur" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#211d1a"/>
+      <stop offset="1" stop-color="#101113"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#63cdd2" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#63cdd2" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8fe3e6" stop-opacity="0.9"/>
+    </linearGradient>
+    <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.6" fill="#ece8df" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#grain)" opacity="0.6"/>
+  <circle cx="420" cy="480" r="360" fill="url(#halo)"/>
+
+  <!-- quiet geometry -->
+  <g fill="none" stroke="#ece8df" stroke-opacity="0.09">
+    <circle cx="420" cy="480" r="318"/>
+    <circle cx="420" cy="480" r="352" stroke-dasharray="2 13"/>
+    <path d="M62 846h676M116 166h568" stroke-opacity="0.05"/>
+  </g>
+  <g fill="#d8b56b">
+    <circle cx="132" cy="264" r="2.2" fill-opacity="0.55"/>
+    <circle cx="692" cy="320" r="1.7" fill-opacity="0.42"/>
+    <circle cx="640" cy="172" r="1.3" fill-opacity="0.3"/>
+  </g>
+  <g stroke="#d8b56b" stroke-opacity="0.35" fill="none">
+    <path d="M132 246v36M114 264h36"/>
+    <path d="M692 302v36M674 320h36"/>
+  </g>
+
+  <!-- head, neck and shoulder silhouette -->
+  <path d="M160 980
+           L160 890
+           C164 812 178 754 208 704
+           C224 678 240 652 249 626
+           C251 584 243 542 246 492
+           C249 432 266 391 301 361
+           C336 331 381 321 426 331
+           C456 337 481 351 496 371
+           C521 379 551 385 581 393
+           C611 401 636 411 651 427
+           C663 439 669 453 667 467
+           C665 481 656 493 641 499
+           C621 507 601 503 586 495
+           C576 509 566 523 551 533
+           C536 543 521 549 506 551
+           C491 553 479 549 471 541
+           C470 572 484 606 502 636
+           C522 670 538 714 543 762
+           C550 824 545 900 532 980 Z"
+        fill="url(#fur)" stroke="#e6ddc8" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- far ear suggestion -->
+  <path d="M356 344c-24-6-44 8-54 36-10 28-9 62 2 86 8 18 21 26 34 20"
+        fill="none" stroke="#ece8df" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- near ear -->
+  <path d="M389 337
+           C365 347 348 382 342 428
+           C336 474 339 518 350 547
+           C359 570 379 578 396 566
+           C411 554 414 527 406 497
+           C397 463 396 420 412 397 Z"
+        fill="url(#earFur)" stroke="#e6ddc8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M359 420c-5 38-2 78 6 106M379 405c-6 43-3 87 5 118"
+        fill="none" stroke="#d8b56b" stroke-opacity="0.22" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M389 337c24-13 52-12 76 2" fill="none" stroke="url(#rim)" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- skull structure -->
+  <g fill="none" stroke="#ece8df" stroke-opacity="0.11" stroke-width="1.2" stroke-linecap="round">
+    <path d="M432 370c25 18 42 45 45 76M512 430c20 18 34 43 40 70M300 482c22 14 45 20 68 20M365 560c30 17 60 24 92 20"/>
+  </g>
+
+  <!-- brow and eye -->
+  <path d="M452 432c14-8 33-7 46 2" fill="none" stroke="#d8b56b" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M456 454c9-10 28-10 37 0-9 10-28 10-37 0Z" fill="#0b0c0e" stroke="#d8b56b" stroke-width="1.7"/>
+  <circle cx="475" cy="454" r="3.2" fill="#d8b56b" fill-opacity="0.8"/>
+  <circle cx="474" cy="453" r="1.2" fill="#0b0c0e"/>
+  <circle cx="478" cy="451" r="0.9" fill="#ece8df" fill-opacity="0.9"/>
+
+  <!-- muzzle -->
+  <path d="M516 466c17 8 34 16 54 18" fill="none" stroke="#e6ddc8" stroke-opacity="0.2" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M619 420
+           C637 413 657 419 665 434
+           C672 450 662 467 645 471
+           C630 475 614 466 610 452
+           C606 439 610 426 619 420 Z"
+        fill="#0a0b0c" stroke="#e6ddc8" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M628 424c12-6 27-2 33 7" fill="none" stroke="url(#rim)" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M640 470c-9 9-22 14-38 15-17 1-31 6-42 15" fill="none" stroke="#e6ddc8" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.8"/>
+  <path d="M560 500c-7 7-16 12-26 15" fill="none" stroke="#ece8df" stroke-opacity="0.3" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- jaw and chin -->
+  <path d="M506 551c-12 1-24-2-35-9" fill="none" stroke="#d8b56b" stroke-opacity="0.35" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M556 536c-10 9-24 15-39 16" fill="none" stroke="#ece8df" stroke-opacity="0.2" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- rim light along skull and muzzle -->
+  <path d="M301 361
+           C336 331 381 321 426 331
+           C456 337 481 351 496 371
+           C521 379 551 385 581 393
+           C611 401 636 411 651 427"
+        fill="none" stroke="url(#rim)" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- chest and fur -->
+  <g fill="none" stroke="#d8b56b" stroke-opacity="0.3" stroke-width="1.3" stroke-linecap="round">
+    <path d="M300 690c38 26 80 39 128 39M284 742c44 28 94 42 146 40M276 806c46 26 98 38 152 36M290 870c42 20 86 30 132 29"/>
+    <path d="M430 640c-4 39-3 78 4 116M456 664c0 37 4 73 12 108M402 616c0 35 5 68 14 98"/>
+  </g>
+  <path d="M294 740c-9 67-11 148-5 225" fill="none" stroke="#e6ddc8" stroke-opacity="0.18" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M453 620c12 67 18 143 15 226" fill="none" stroke="url(#rim)" stroke-width="1.6" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- shoulder highlight -->
+  <path d="M232 744c30 12 62 18 96 18" fill="none" stroke="#ece8df" stroke-opacity="0.16" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- ground -->
+  <ellipse cx="386" cy="936" rx="238" ry="20" fill="#d8b56b" opacity="0.05"/>
+  <path d="M148 936h476" stroke="#d8b56b" stroke-opacity="0.3" stroke-width="1"/>
+  <path d="M226 950h320" stroke="#63cdd2" stroke-opacity="0.16" stroke-width="1"/>
+</svg>
