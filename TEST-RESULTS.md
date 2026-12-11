@@ -133,7 +133,7 @@ All asset paths are relative, so the build works at a repository subpath or a cu
 
 - Repository: `https://github.com/ericshy-beep/2026-data-to-impact` (public).
 - Pages source: **GitHub Actions**.
-- Workflow runs completed successfully; the final observed run took **build 11s, deploy 9s**.
+- Workflow runs completed successfully (build and deploy jobs); the live site is served over HTTPS.
 - Live site: `https://ericshy-beep.github.io/2026-data-to-impact/` (HTTP 200).
 - Live smoke check: correct title, content model ready, five chapters rendered, no horizontal overflow on desktop, and no site console errors (only browser-extension policy messages).
 - Push used a temporary repository-scoped SSH deploy key with write access. The key and its local private key are removed after the final documentation commit.
