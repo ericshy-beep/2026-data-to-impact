@@ -18,7 +18,7 @@ window.YEAR_REVIEW = Object.freeze({
     locale: "en",
     availableLocales: ["en"],
     pendingLocales: ["pt"],
-    version: "1.1.0-review",
+    version: "1.1.0",
     contentAudit: "12 December 2026",
     description:
       "Eric Shynnier's 2026 retrospective: six moments across evidence, public safety, digital systems, AI and quality assurance, with five thematic chapters. Built for the Handshake Learn Challenge.",

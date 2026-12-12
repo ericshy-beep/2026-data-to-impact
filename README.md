@@ -1,15 +1,15 @@
 # 2026: From Data to Impact
 
-A review candidate for the **Handshake Learn Challenge** by **Eric Shynnier**.
+A published edition for the **Handshake Learn Challenge** by **Eric Shynnier**.
 
-- **Review branch:** `review/2026-retrospective`
-- **Base:** `main` at `500e34c`
-- **Status:** awaiting author approval. This candidate is not published.
-- **Published version 1.0:** https://ericshy-beep.github.io/2026-data-to-impact/
+- **Published:** https://ericshy-beep.github.io/2026-data-to-impact/
+- **Version:** 1.1.0
+- **Published on:** 12 December 2026
+- **Repository:** https://github.com/ericshy-beep/2026-data-to-impact
 
-The published site remains version 1.0 until the author approves this candidate. The review copy is in this branch and in `REVIEW-NOTES.md`.
+The approval record, discretion audit and post-publication follow-ups are in `REVIEW-NOTES.md`.
 
-## What changed in this review
+## What is inside version 1.1
 
 The retrospective now has a chronological spine of **six moments** and a thematic navigation of **five chapters**. The visual identity, typography, graphite, gold and cyan palette, opening orbit animation, keyboard shortcuts, direct links, reduced-motion support, case walkthrough and Raul illustration are preserved.
 
@@ -26,7 +26,7 @@ The five thematic chapters are Research, Innovation, Artificial Intelligence, Qu
 
 ## Preview
 
-Screenshots of the candidate are in `docs/screenshots/`.
+Screenshots of the published version are in `docs/screenshots/`.
 
 ![Desktop hero](docs/screenshots/desktop-hero.jpg)
 
@@ -100,7 +100,7 @@ All moment copy, theme copy, artifacts, closing copy and metadata live in `windo
 
 The content model records `locale: "en"`, `availableLocales: ["en"]` and `pendingLocales: ["pt"]`. All public copy is in the content model so a Portuguese locale can be added without rewriting the interface. The language control is intentionally absent because no complete translation has been reviewed.
 
-The review report in `REVIEW-NOTES.md` contains the public copy for approval, the open date and attribution items, the discretion audit and the approval checklist.
+The approval record in `REVIEW-NOTES.md` contains the approved public copy, the open items retained as post-publication follow-ups, the discretion audit and the checklist.
 
 ## Local development
 
@@ -147,26 +147,26 @@ The build writes `dist/` with `index.html`, `.nojekyll` and `assets/`. It does n
 
 ## Deployment
 
-The published version 1.0 remains live. This review branch is not deployed and no new public URL has been created.
+Version 1.1.0 is published at https://ericshy-beep.github.io/2026-data-to-impact/ through GitHub Actions and GitHub Pages. The public page opens without a login.
 
-After author approval:
+For future changes:
 
-1. Merge the approved branch into `main`.
+1. Merge the approved changes into `main`.
 2. The GitHub Actions workflow runs the static tests, builds `dist/` and deploys to GitHub Pages.
-3. Confirm the public page opens without a login and replace the version 1.0 URL if the path changes.
-4. Add the final URL to this README and to the submission.
+3. Confirm the public page and run the live smoke check.
+4. Update the version and this README if the public path changes.
 
-The workflow is at `.github/workflows/deploy.yml`. Pages must use **GitHub Actions** as its source.
+The workflow is at `.github/workflows/deploy.yml`. Pages uses **GitHub Actions** as its source.
 
 ## Discretion and data integrity
 
-- Dates use the month references supplied for this review. No day-level dates are invented.
+- Dates use the month references supplied for this edition. No day-level dates are invented.
 - The external review platform, internal systems and queue names are withheld.
 - CRISP/UFMG appears only in the authorized Public Safety highlight.
 - The Digital Case Management walkthrough is conceptual and uses synthetic data.
 - The judgment exercise is illustrative. Its citation is fictional and is disclosed after a choice.
 - No costs, usage metrics, confidential records or real case data are published.
-- The previous public version and repository history contain the former external platform name in the old QA chapter and evidence ledger. This candidate removes it. `REVIEW-NOTES.md` records the locations without repeating the identifier.
+- Version 1.0 and repository history contain the former external platform name in the old QA chapter and evidence ledger. Version 1.1 removes it from the live page, content, metadata and new screenshots. `REVIEW-NOTES.md` records the locations without repeating the identifier.
 
 ## Accessibility
 
@@ -186,7 +186,7 @@ Modern evergreen browsers. The main advanced features are native `<dialog>`, CSS
 
 - **Author:** Eric Shynnier
 - **Challenge:** Handshake Learn Challenge
-- **Design and build:** review candidate with Frank, the OpenCode development environment
+- **Design and build:** version 1.1 with Frank, the OpenCode development environment
 - **Artwork:** original SVG illustration and vector system
 - **Typefaces:** Instrument Serif, Inter and IBM Plex Mono via Google Fonts
 - **Icons:** hand-authored inline SVG paths

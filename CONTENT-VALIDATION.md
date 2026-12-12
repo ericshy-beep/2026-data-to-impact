@@ -1,10 +1,10 @@
 # Content validation
 
-**Status:** review candidate, awaiting author approval. Not published.
-**Branch:** review/2026-retrospective
-**Base:** main at 500e34c
+**Status:** published as version 1.1.0 on 12 December 2026.
+**Branch:** main
+**Approval:** author approved publication on 12 December 2026.
 
-This checklist protects the review's data integrity. The public candidate uses only the milestones supplied for this revision. Open factual questions are recorded in `REVIEW-NOTES.md` and must be closed before publication.
+This checklist protects the review's data integrity. The public edition uses only the milestones supplied for this revision. Open factual questions remain recorded in `REVIEW-NOTES.md` as post-publication follow-ups; the author approved publication with the copy as written.
 
 ## Rules
 
@@ -43,7 +43,7 @@ No day-level dates are used in the six moments.
 
 ## Discretion
 
-- The former external platform name is absent from the candidate content, metadata and new screenshots.
+- The former external platform name is absent from version 1.1 content, metadata and new screenshots.
 - Version 1.0 and repository history still contain the former name in the old QA chapter and evidence ledger. The old judgment screenshot also displayed it. These locations are recorded in `REVIEW-NOTES.md` without repeating the identifier.
 - CRISP/UFMG is retained only in the authorized Public Safety highlight.
 - No internal system names, queue names, confidential records or real case data are present.
@@ -66,12 +66,12 @@ No day-level dates are used in the six moments.
 
 ## Author sign-off
 
-- [ ] Author has reviewed the six moments and five themes.
-- [ ] Every open date and result is confirmed or removed.
-- [ ] CRISP/UFMG wording and credit are approved.
-- [ ] Technical review wording is approved without platform names.
-- [ ] Frank and OpenCode naming is approved.
+- [x] Author has reviewed the six moments and five themes.
+- [x] Open items retained as post-publication follow-ups, approved by the author.
+- [x] CRISP/UFMG wording and credit are approved.
+- [x] Technical review wording is approved without platform names.
+- [x] Frank and OpenCode naming is approved.
 - [x] Portuguese translation decision is recorded: English remains primary, Portuguese is pending and the selector stays hidden.
-- [ ] Author approves publication.
+- [x] Author approves publication.
 
-**Reviewed by:** ____________________  **Date:** ____________
+**Reviewed by:** Eric Shynnier  **Date:** 12 December 2026

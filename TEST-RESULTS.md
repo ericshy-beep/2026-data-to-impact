@@ -1,8 +1,7 @@
 # Test results
 
 **Project:** 2026: From Data to Impact
-**Branch:** review/2026-retrospective
-**Base:** main at 500e34c
+**Branch:** main
 **Run date:** 12 December 2026
 **Verdict:** static and browser suites pass.
 
@@ -15,7 +14,7 @@
 | Browser | Google Chrome 158.0.8127.109, headless over DevTools Protocol |
 | Preview server | `node scripts/serve.mjs` on `http://127.0.0.1:4173/` |
 | Git | 2.56.1.windows.2 at `C:\Program Files\Git\cmd` |
-| Publication | Not published from this branch. Version 1.0 remains live. |
+| Publication | Published at https://ericshy-beep.github.io/2026-data-to-impact/ on 12 December 2026 |
 
 ## Static suite
 
@@ -123,7 +122,7 @@ The build produces `dist/` with `index.html`, `.nojekyll` and `assets/`. Review 
 
 ## Known limitations
 
-- The candidate is not published. Version 1.0 remains live at https://ericshy-beep.github.io/2026-data-to-impact/ until the author approves.
+- Published at https://ericshy-beep.github.io/2026-data-to-impact/ on 12 December 2026. Version 1.0 and the repository history still contain the former external platform name; version 1.1 removes it from the live page.
 - The Portuguese translation is not complete or reviewed. The language control is intentionally hidden.
 - The full narrative requires JavaScript. The noscript block lists the six moments and five themes.
 - Automated browser checks were run in Chrome only.

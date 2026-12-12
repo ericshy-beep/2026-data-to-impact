@@ -1,11 +1,11 @@
-# 2026 review candidate: public copy for approval
+# 2026 review record: approved public copy
 
-**Branch:** `review/2026-retrospective`
-**Base:** `main` at `500e34c`
-**Published version 1.0:** https://ericshy-beep.github.io/2026-data-to-impact/
-**Status:** awaiting author approval. Not published.
+**Published version:** 1.1.0
+**Published on:** 12 December 2026
+**Published URL:** https://ericshy-beep.github.io/2026-data-to-impact/
+**Status:** approved by the author and published.
 
-This report presents the public English copy for review. The published site remains version 1.0 until the author approves this candidate. The candidate is not deployed by this branch.
+This report records the approved public English copy. The published edition is version 1.1.0. Version 1.0 and repository history are retained; the former external platform name is removed from the version 1.1 page.
 
 ## Review scope
 
@@ -152,7 +152,9 @@ A standalone editorial retrospective built for the Handshake Learn Challenge. Th
 
 Thank you for reading. The work continues in the questions this review leaves open.
 
-## Open items for author decision
+## Open items for post-publication follow-up
+
+The author approved publication with these items retained as written. They remain follow-ups for a future revision.
 
 ### Dates
 
@@ -163,7 +165,7 @@ Thank you for reading. The work continues in the questions this review leaves op
 
 ### Results and attributions
 
-- Confirm the manuscript status beyond the December revision. The candidate does not claim publication or acceptance.
+- Confirm the manuscript status beyond the December revision. The published copy does not claim publication or acceptance.
 - Confirm that the structured dataset is a project deliverable and that the collective/individual wording matches the project record.
 - Confirm public links or materials for the seminar and the structured dataset before adding any link.
 - Confirm that the July information proposal and its pilot are described at the approved stage.
@@ -174,18 +176,18 @@ Thank you for reading. The work continues in the questions this review leaves op
 - Confirm that the external review platform and internal system identifiers remain withheld.
 - Confirm the authorized form of the CRISP/UFMG identification and any required credit line.
 - Confirm the public credit line for Frank as the OpenCode development environment.
-- Confirm whether any costs, usage metrics or additional technical details of the Frank build may be published. The candidate omits them.
+- Confirm whether any costs, usage metrics or additional technical details of the Frank build may be published. Version 1.1 omits them.
 
 ### Language
 
 - English remains the primary version, confirmed by the author on 12 December 2026.
-- Portuguese translation is not complete or reviewed. The selector is hidden in this candidate.
+- Portuguese translation is not complete or reviewed. The selector is hidden in this edition.
 
 ## Discretion audit
 
-The previous public version named the external review platform in the QA chapter and in the evidence ledger. The version 1.0 `desktop-judgment.jpg` screenshot also showed the name in the evidence ledger. Those locations are historical and remain in version 1.0 and repository history until the author approves a replacement deployment.
+The previous public version named the external review platform in the QA chapter and in the evidence ledger. The version 1.0 `desktop-judgment.jpg` screenshot also showed the name in the evidence ledger. Version 1.1 replaced the live page; version 1.0 and repository history still contain those locations.
 
-This candidate removes the external platform name from content, metadata, documentation and the new screenshots. It also removes queue, contractor and internal system identifiers. CRISP/UFMG is retained only in the authorized Public Safety highlight. No real case data, confidential records or institutional system names are present.
+Version 1.1 removes the external platform name from content, metadata, documentation and the new screenshots. It also removes queue, contractor and internal system identifiers. CRISP/UFMG is retained only in the authorized Public Safety highlight. No real case data, confidential records or institutional system names are present.
 
 ## Language status
 
@@ -193,10 +195,11 @@ The content model reports `availableLocales: ["en"]` and `pendingLocales: ["pt"]
 
 ## Approval checklist
 
-- [ ] Author has reviewed the six moments and five themes.
-- [ ] Every open date, result and attribution has been confirmed or removed.
-- [ ] CRISP/UFMG wording and credit are approved.
-- [ ] Technical review wording is approved without platform names.
-- [ ] Frank and OpenCode naming is approved.
+- [x] Author has reviewed the six moments and five themes.
+- [x] Open items retained as post-publication follow-ups, approved by the author.
+- [x] CRISP/UFMG wording and credit are approved.
+- [x] Technical review wording is approved without platform names.
+- [x] Frank and OpenCode naming is approved.
 - [x] Portuguese translation decision is recorded: English remains primary, Portuguese is pending and the selector stays hidden.
-- [ ] Author approves publication of the candidate.
+- [x] Author approved publication.
+- [x] Version 1.1.0 published at https://ericshy-beep.github.io/2026-data-to-impact/.

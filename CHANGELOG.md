@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here. Format follows Keep a Changelog. Versioning is semantic.
 
-## [1.1.0-review] - 2026-12-12
+## [1.1.0] - 2026-12-12
 
-Review candidate for author approval. Not published.
+Published at https://ericshy-beep.github.io/2026-data-to-impact/.
 
 ### Added
 

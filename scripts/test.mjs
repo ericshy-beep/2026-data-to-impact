@@ -69,7 +69,7 @@ tests.push(test("metadata identifies the review and locale", () => {
   assertEqual(meta.deadline, "18 December 2026", "deadline");
   assertEqual(meta.language, "English", "language");
   assertEqual(meta.locale, "en", "locale");
-  assertEqual(meta.version, "1.1.0-review", "version");
+  assertEqual(meta.version, "1.1.0", "version");
   assertDeepEqual(meta.availableLocales, ["en"], "available locales");
   assertDeepEqual(meta.pendingLocales, ["pt"], "pending locales");
   assert(/month references/i.test(meta.integrity), "integrity should explain month-level dating");
