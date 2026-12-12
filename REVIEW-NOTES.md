@@ -14,103 +14,65 @@ This report presents the public English copy for review. The published site rema
 - The visual system, opening orbit animation, typography, gold and cyan palette, keyboard shortcuts, direct links, reduced-motion support, walkthrough and Raul illustration are preserved.
 - Dates are limited to the month references supplied for this revision.
 - The external review platform and internal system names are withheld.
-- English is the primary version. The Portuguese translation is not complete or reviewed, so the language control remains hidden.
+- English is the primary version, confirmed by the author on 12 December 2026. The Portuguese translation is not complete or reviewed, so the language control remains hidden.
+
+The six moment paragraphs below are the author's supplied text. The previous editorial why and result lines were removed so the public copy contains no additional claims.
 
 ## Six moments
 
 ### 01 Evaluating LLMs
 
-**When:** From February 2026 · Technical review in November 2026
+**When:** From February
 
-**Why it mattered:** I learned to treat model output as a claim to verify, not an answer to accept.
-
-I began evaluating LLM responses in February, comparing what a model claimed with what the evidence could support. Over the following months I built a review practice around clear criteria, reproducible checks and written reasoning.
-
-In November I applied that practice to technical task reviews. I checked whether requirements, tests and evidence actually matched, and recorded the result so another reviewer could follow it.
-
-**Result:** The work gave me a repeatable way to find failures that fluency alone can hide.
+I began evaluating how language models handle ambiguity and uncertainty, then brought the same scrutiny to technical reviews later in the year by checking whether tests matched the requirements and whether the evidence supported the verdict.
 
 Related theme: Quality assurance.
 
 ### 02 Designing Better Information Flows
 
-**When:** July 2026
+**When:** July presentation
 
-**Why it mattered:** I moved from diagnosing broken records to proposing a standard that other people could use.
-
-I studied how information moved through routine processes and where records lost meaning, ownership or context. In July I presented a proposal to standardize records and improve information quality.
-
-The pilot remained a proposal at the stage confirmed for this review. I did not present it as a completed rollout.
-
-**Result:** The proposal connected process diagnosis to a practical standard for cleaner, more comparable records.
+I presented a proposal to standardize how public-sector teams record and share information, with a pilot designed to test the approach in everyday work.
 
 Related theme: Research, Innovation.
 
 ### 03 Building an Evidence Base for Public Safety
 
-**When:** Throughout 2026 · Seminar in November 2026
+**When:** Throughout 2026 · November seminar
 
-**Why it mattered:** I helped turn scattered public-safety information into a shared evidence base that others can examine.
-
-In 2026 I worked within the Public Safety framing at CRISP/UFMG on the assessment of the prison and socioeducational systems of Minas Gerais. The project looked at how information was produced, organized and used across both systems, and where records became fragmented or difficult to compare.
-
-On the socioeducational axis, I contributed to planning, monitoring, oversight and validation of the research. I helped align the research questions with the project scope, followed the fieldwork and analysis, reviewed evidence and tested whether the team's conclusions held up.
-
-The project team delivered a structured database. It organizes information from the assessment so that future work can analyze patterns, support planning and monitor change. The database is a collective result. My contribution was the planning, coordination and validation work described here, not sole authorship of the database.
-
-The November seminar marked the public discussion of the work. It gave the team a forum to present the evidence base and receive challenge from people outside the immediate project.
-
-**Result:** The project produced a shared evidence base and a clearer account of what the data can and cannot support.
+I helped plan and oversee the juvenile justice component of a statewide assessment led by CRISP/UFMG in Minas Gerais, Brazil, which produced a structured dataset to support future research, planning, and monitoring.
 
 **CRISP/UFMG · Public Safety: What the project delivered**
 
-- Scope: Assessment of the prison and socioeducational systems of Minas Gerais.
-- My role: Planning, monitoring, oversight and validation on the socioeducational axis.
-- Deliverable: A structured database for future analysis, planning and monitoring.
-- Collective result: The database belongs to the project team. My contribution is bounded to the coordination and validation work above.
-- Milestone: Seminar in November 2026.
+- Scope: Statewide assessment led by CRISP/UFMG in Minas Gerais, Brazil; juvenile justice component.
+- My role: Helped plan and oversee the juvenile justice component.
+- Deliverable: A structured dataset to support future research, planning, and monitoring.
+- Collective result: The assessment and dataset are project results led by CRISP/UFMG. My contribution is bounded to planning and oversight.
+- Milestone: November seminar.
 
 Related theme: Research.
 
 ### 04 From Records to a Working Prototype
 
-**When:** Staged development · Integration tested in November 2026
+**When:** In stages · November integration tests
 
-**Why it mattered:** I turned a paper flow into a working prototype that keeps human decisions visible.
-
-I mapped the path from a record to a decision and built the Digital Case Management prototype in stages. The walkthrough moves through intake, assessment and a decision log, keeping the rationale beside the case.
-
-In November 2026 I tested the integration with fictional data. The walkthrough shows the functions that were demonstrated. It does not reproduce an internal system, and it contains no real case data.
-
-**Result:** The prototype made the workflow testable, so each step could be inspected, challenged and improved.
+I connected a digital case management prototype to its backend and used synthetic records to test whether someone could retrieve a case, update it, and track what happened next.
 
 Related theme: Innovation, Quality assurance.
 
 ### 05 Semantic Disguises and Cognitive Firewalls
 
-**When:** Research through 2026 · Manuscript revision in December 2026
+**When:** Throughout 2026 · December manuscript revision
 
-**Why it mattered:** I began treating prompt framing as a security surface, not just a writing choice.
-
-I studied semantic disguises and social engineering in LLM interactions. I focused on how the wording of a request can hide its intent, shift the task or borrow authority the model does not have.
-
-I developed a cognitive firewall proposal: layered checks that examine provenance, intent and consequence before an output becomes an action. I revised the manuscript in December 2026. The firewall remains a proposal in development, and this page does not claim a published result.
-
-**Result:** The research gave me a way to describe the gap between fluent output and accountable action.
+I revised my manuscript on how seemingly ordinary requests can conceal a different intent from a language model, refining my proposal for layered checks before a model's output leads to action.
 
 Related theme: Artificial intelligence.
 
 ### 06 Building Frank, Then Building With Him
 
-**When:** December 2026
+**When:** December
 
-**Why it mattered:** I built a public artifact that shows how I work, not just what I say about it.
-
-I configured an OpenCode workspace and built this retrospective with Frank, an AI collaborator. We shaped the narrative, designed the visual system, wrote the interface, tested the site and published the first public version in December 2026.
-
-I kept the process visible in the site itself. The evidence, the choices and the limits are part of the result.
-
-**Result:** The retrospective became the clearest demonstration of the practice it describes.
+I customized an OpenCode development environment I call Frank and used it to build, test, and publish the retrospective you're reading.
 
 **The artifact: This page is the result**
 
@@ -127,7 +89,7 @@ Costs, usage metrics and internal technical details are not included in this rev
 
 I start with the decision a system has to support, then ask what evidence can carry it.
 
-My research practice starts with the problem, not the tool. In public administration, assessment shapes what a system can see and which decisions become possible. In the socioeducational system, records, interpretation and oversight form one chain, not separate forms.
+My research practice starts with the problem, not the tool. In public administration, assessment shapes what a system can see and which decisions become possible. In the juvenile justice system, records, interpretation and oversight form one chain, not separate forms.
 
 I care about information that can be trusted, protected and explained. The question is rarely whether data exists. It is whether the evidence can support a decision and remain open to challenge.
 
@@ -196,28 +158,28 @@ Thank you for reading. The work continues in the questions this review leaves op
 
 - Confirm the exact day and venue of the July presentation, if they should be named.
 - Confirm the exact day and venue of the November seminar, if they should be named.
-- Confirm whether the February to November QA sequence needs day-level dates. The candidate uses month references only.
-- Confirm the exact date of the prototype integration test, if it should be named.
+- Confirm whether the QA technical reviews need a named month beyond `later in the year`.
+- Confirm the exact date of the prototype integration tests, if it should be named.
 
 ### Results and attributions
 
 - Confirm the manuscript status beyond the December revision. The candidate does not claim publication or acceptance.
-- Confirm that the structured database is a project deliverable and that the collective/individual wording matches the project record.
-- Confirm public links or materials for the seminar and the structured database before adding any link.
-- Confirm that the July information pilot was a proposal at the reviewed stage.
+- Confirm that the structured dataset is a project deliverable and that the collective/individual wording matches the project record.
+- Confirm public links or materials for the seminar and the structured dataset before adding any link.
+- Confirm that the July information proposal and its pilot are described at the approved stage.
 - Confirm that the technical review can remain described generically, without platform or queue names.
 
 ### Discretion and credit
 
 - Confirm that the external review platform and internal system identifiers remain withheld.
 - Confirm the authorized form of the CRISP/UFMG identification and any required credit line.
-- Confirm whether Frank and OpenCode may be named publicly as described in moment 6.
+- Confirm the public credit line for Frank as the OpenCode development environment.
 - Confirm whether any costs, usage metrics or additional technical details of the Frank build may be published. The candidate omits them.
 
 ### Language
 
+- English remains the primary version, confirmed by the author on 12 December 2026.
 - Portuguese translation is not complete or reviewed. The selector is hidden in this candidate.
-- Confirm that English remains the primary version for Handshake submission.
 
 ## Discretion audit
 
@@ -227,7 +189,7 @@ This candidate removes the external platform name from content, metadata, docume
 
 ## Language status
 
-The content model reports `availableLocales: ["en"]` and `pendingLocales: ["pt"]`. The document language is `en`. No language selector is exposed because a complete, reviewed Portuguese translation does not exist. This follows the requirement to keep the control hidden when translation is incomplete.
+The content model reports `availableLocales: ["en"]` and `pendingLocales: ["pt"]`. The document language is `en`. The author confirmed on 12 December 2026 that English remains the primary version. No language selector is exposed because a complete, reviewed Portuguese translation does not exist. This follows the requirement to keep the control hidden when translation is incomplete.
 
 ## Approval checklist
 
@@ -236,5 +198,5 @@ The content model reports `availableLocales: ["en"]` and `pendingLocales: ["pt"]
 - [ ] CRISP/UFMG wording and credit are approved.
 - [ ] Technical review wording is approved without platform names.
 - [ ] Frank and OpenCode naming is approved.
-- [ ] Portuguese translation decision is recorded.
+- [x] Portuguese translation decision is recorded: English remains primary, Portuguese is pending and the selector stays hidden.
 - [ ] Author approves publication of the candidate.

@@ -31,9 +31,9 @@ Covered:
 
 - Content model loads and is frozen.
 - Metadata uses the review title, author, challenge, deadline, locale and version.
-- Exactly six moments in the editorial order, with titles, months, why statements, contribution paragraphs and results.
+- Exactly six moments in the editorial order, with titles, months, periods and the author's contribution paragraphs.
 - Month references match the supplied milestones. No day-level dates are invented.
-- Public Safety carries CRISP/UFMG, the socioeducational axis, planning, monitoring, oversight, validation, the structured database and the collective/individual distinction.
+- Public Safety carries CRISP/UFMG, the juvenile justice component, the statewide assessment in Minas Gerais, the structured dataset, the planning and oversight role and the collective/individual distinction.
 - The former external platform name and generic ministry reference are absent.
 - The judgment intro does not reveal the fictional citation. Correct and incorrect feedback do.
 - The case walkthrough, judgment exercise and Raul artwork are labelled.

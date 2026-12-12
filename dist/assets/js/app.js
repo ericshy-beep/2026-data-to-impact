@@ -181,7 +181,7 @@
       if (idx) idx.textContent = moment.number;
       if (kicker) kicker.textContent = moment.period;
       if (title) title.textContent = moment.title;
-      if (deck) deck.textContent = moment.why;
+      if (deck) deck.textContent = moment.contribution[0];
       if (tags) {
         tags.innerHTML = moment.keywords.map(function (keyword) {
           return '<li class="tag">' + escapeHtml(keyword) + "</li>";
@@ -253,14 +253,8 @@
                 escapeHtml(DATA.ui.momentLabel) + " " + escapeHtml(moment.number) + " · " + escapeHtml(moment.kicker) + "</p>" +
               '<h2 class="chapter__title" id="' + escapeHtml(moment.id) + '-title">' + escapeHtml(moment.title) + "</h2>" +
               '<p class="moment__period">' + escapeHtml(moment.period) + "</p>" +
-              '<p class="moment__why"><span class="moment__why-label">' + escapeHtml(DATA.ui.whyLabel) + "</span>" +
-                escapeHtml(moment.why) + "</p>" +
             "</header>" +
             '<div class="moment__copy">' + paragraphs + "</div>" +
-            '<div class="moment__result-box">' +
-              '<p class="eyebrow">' + escapeHtml(DATA.ui.resultLabel) + "</p>" +
-              '<p class="moment__result">' + escapeHtml(moment.result) + "</p>" +
-            "</div>" +
             feature +
             artifact +
             relatedThemesMarkup(moment.themeLinks) +

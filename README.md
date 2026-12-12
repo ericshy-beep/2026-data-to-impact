@@ -15,12 +15,12 @@ The retrospective now has a chronological spine of **six moments** and a themati
 
 The six moments:
 
-1. Evaluating LLMs, from February 2026, with a technical review in November.
-2. Designing Better Information Flows, July 2026.
+1. Evaluating LLMs, from February, with technical reviews later in the year.
+2. Designing Better Information Flows, July presentation.
 3. Building an Evidence Base for Public Safety, throughout 2026, with a seminar in November.
-4. From Records to a Working Prototype, staged development with integration tested in November.
-5. Semantic Disguises and Cognitive Firewalls, research through 2026 with a manuscript revision in December.
-6. Building Frank, Then Building With Him, December 2026.
+4. From Records to a Working Prototype, in stages with integration tests in November.
+5. Semantic Disguises and Cognitive Firewalls, throughout 2026 with a manuscript revision in December.
+6. Building Frank, Then Building With Him, December.
 
 The five thematic chapters are Research, Innovation, Artificial Intelligence, Quality Assurance and Beyond Work. Beyond Work is the epilogue, with Raul and the guitars.
 
@@ -49,7 +49,7 @@ Screenshots of the candidate are in `docs/screenshots/`.
 - Human judgment exercise with the fictional citation disclosed only after a choice.
 - Keyboard navigation: `1` to `6`, `J` and `K`, `T`, `M`, `?` and `Esc`.
 - Reduced-motion support, print styles, focus states, skip link and 44 px plus touch targets.
-- English as the primary version. Portuguese is pending a complete reviewed translation, so no language control is exposed.
+- English is the primary version, confirmed by the author. Portuguese is pending a complete reviewed translation, so no language control is exposed.
 
 ## Stack
 
@@ -186,7 +186,7 @@ Modern evergreen browsers. The main advanced features are native `<dialog>`, CSS
 
 - **Author:** Eric Shynnier
 - **Challenge:** Handshake Learn Challenge
-- **Design and build:** review candidate with Frank as AI collaborator
+- **Design and build:** review candidate with Frank, the OpenCode development environment
 - **Artwork:** original SVG illustration and vector system
 - **Typefaces:** Instrument Serif, Inter and IBM Plex Mono via Google Fonts
 - **Icons:** hand-authored inline SVG paths

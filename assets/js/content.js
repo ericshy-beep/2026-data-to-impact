@@ -33,17 +33,12 @@ window.YEAR_REVIEW = Object.freeze({
       kicker: "Quality assurance",
       title: "Evaluating LLMs",
       shortLabel: "Evaluating LLMs",
-      month: "From February 2026",
+      month: "From February",
       monthShort: "From February",
-      period: "From February 2026 · Technical review in November 2026",
-      why:
-        "I learned to treat model output as a claim to verify, not an answer to accept.",
+      period: "From February",
       contribution: [
-        "I began evaluating LLM responses in February, comparing what a model claimed with what the evidence could support. Over the following months I built a review practice around clear criteria, reproducible checks and written reasoning.",
-        "In November I applied that practice to technical task reviews. I checked whether requirements, tests and evidence actually matched, and recorded the result so another reviewer could follow it."
+        "I began evaluating how language models handle ambiguity and uncertainty, then brought the same scrutiny to technical reviews later in the year by checking whether tests matched the requirements and whether the evidence supported the verdict."
       ],
-      result:
-        "The work gave me a repeatable way to find failures that fluency alone can hide.",
       keywords: ["LLM evaluation", "Technical review", "Evidence"],
       themeLinks: [{ id: "quality", label: "Quality assurance" }],
       artifact: "judgment-check",
@@ -56,17 +51,12 @@ window.YEAR_REVIEW = Object.freeze({
       kicker: "Information management",
       title: "Designing Better Information Flows",
       shortLabel: "Information flows",
-      month: "July 2026",
+      month: "July",
       monthShort: "July",
-      period: "July 2026",
-      why:
-        "I moved from diagnosing broken records to proposing a standard that other people could use.",
+      period: "July presentation",
       contribution: [
-        "I studied how information moved through routine processes and where records lost meaning, ownership or context. In July I presented a proposal to standardize records and improve information quality.",
-        "The pilot remained a proposal at the stage confirmed for this review. I did not present it as a completed rollout."
+        "I presented a proposal to standardize how public-sector teams record and share information, with a pilot designed to test the approach in everyday work."
       ],
-      result:
-        "The proposal connected process diagnosis to a practical standard for cleaner, more comparable records.",
       keywords: ["Information management", "Records", "Process design"],
       themeLinks: [
         { id: "research", label: "Research" },
@@ -83,18 +73,11 @@ window.YEAR_REVIEW = Object.freeze({
       shortLabel: "Public safety",
       month: "November 2026",
       monthShort: "November",
-      period: "Throughout 2026 · Seminar in November 2026",
-      why:
-        "I helped turn scattered public-safety information into a shared evidence base that others can examine.",
+      period: "Throughout 2026 · November seminar",
       contribution: [
-        "In 2026 I worked within the Public Safety framing at CRISP/UFMG on the assessment of the prison and socioeducational systems of Minas Gerais. The project looked at how information was produced, organized and used across both systems, and where records became fragmented or difficult to compare.",
-        "On the socioeducational axis, I contributed to planning, monitoring, oversight and validation of the research. I helped align the research questions with the project scope, followed the fieldwork and analysis, reviewed evidence and tested whether the team's conclusions held up.",
-        "The project team delivered a structured database. It organizes information from the assessment so that future work can analyze patterns, support planning and monitor change. The database is a collective result. My contribution was the planning, coordination and validation work described here, not sole authorship of the database.",
-        "The November seminar marked the public discussion of the work. It gave the team a forum to present the evidence base and receive challenge from people outside the immediate project."
+        "I helped plan and oversee the juvenile justice component of a statewide assessment led by CRISP/UFMG in Minas Gerais, Brazil, which produced a structured dataset to support future research, planning, and monitoring."
       ],
-      result:
-        "The project produced a shared evidence base and a clearer account of what the data can and cannot support.",
-      keywords: ["Public safety", "Socioeducational system", "Evidence base"],
+      keywords: ["Public safety", "Juvenile justice", "Structured dataset"],
       themeLinks: [{ id: "research", label: "Research" }],
       feature: {
         eyebrow: "CRISP/UFMG · Public Safety",
@@ -102,23 +85,23 @@ window.YEAR_REVIEW = Object.freeze({
         items: [
           {
             label: "Scope",
-            text: "Assessment of the prison and socioeducational systems of Minas Gerais."
+            text: "Statewide assessment led by CRISP/UFMG in Minas Gerais, Brazil; juvenile justice component."
           },
           {
             label: "My role",
-            text: "Planning, monitoring, oversight and validation on the socioeducational axis."
+            text: "Helped plan and oversee the juvenile justice component."
           },
           {
             label: "Deliverable",
-            text: "A structured database for future analysis, planning and monitoring."
+            text: "A structured dataset to support future research, planning, and monitoring."
           },
           {
             label: "Collective result",
-            text: "The database belongs to the project team. My contribution is bounded to the coordination and validation work above."
+            text: "The assessment and dataset are project results led by CRISP/UFMG. My contribution is bounded to planning and oversight."
           },
           {
             label: "Milestone",
-            text: "Seminar in November 2026."
+            text: "November seminar."
           }
         ]
       },
@@ -133,16 +116,11 @@ window.YEAR_REVIEW = Object.freeze({
       shortLabel: "Working prototype",
       month: "November 2026",
       monthShort: "November",
-      period: "Staged development · Integration tested in November 2026",
-      why:
-        "I turned a paper flow into a working prototype that keeps human decisions visible.",
+      period: "In stages · November integration tests",
       contribution: [
-        "I mapped the path from a record to a decision and built the Digital Case Management prototype in stages. The walkthrough moves through intake, assessment and a decision log, keeping the rationale beside the case.",
-        "In November 2026 I tested the integration with fictional data. The walkthrough shows the functions that were demonstrated. It does not reproduce an internal system, and it contains no real case data."
+        "I connected a digital case management prototype to its backend and used synthetic records to test whether someone could retrieve a case, update it, and track what happened next."
       ],
-      result:
-        "The prototype made the workflow testable, so each step could be inspected, challenged and improved.",
-      keywords: ["Digital Case Management", "Workflow", "Synthetic data"],
+      keywords: ["Digital Case Management", "Backend integration", "Synthetic records"],
       themeLinks: [
         { id: "innovation", label: "Innovation" },
         { id: "quality", label: "Quality assurance" }
@@ -159,15 +137,10 @@ window.YEAR_REVIEW = Object.freeze({
       shortLabel: "Cognitive firewalls",
       month: "December 2026",
       monthShort: "December",
-      period: "Research through 2026 · Manuscript revision in December 2026",
-      why:
-        "I began treating prompt framing as a security surface, not just a writing choice.",
+      period: "Throughout 2026 · December manuscript revision",
       contribution: [
-        "I studied semantic disguises and social engineering in LLM interactions. I focused on how the wording of a request can hide its intent, shift the task or borrow authority the model does not have.",
-        "I developed a cognitive firewall proposal: layered checks that examine provenance, intent and consequence before an output becomes an action. I revised the manuscript in December 2026. The firewall remains a proposal in development, and this page does not claim a published result."
+        "I revised my manuscript on how seemingly ordinary requests can conceal a different intent from a language model, refining my proposal for layered checks before a model's output leads to action."
       ],
-      result:
-        "The research gave me a way to describe the gap between fluent output and accountable action.",
       keywords: ["Semantic disguises", "Cognitive firewall", "LLM security"],
       themeLinks: [{ id: "ai", label: "Artificial intelligence" }],
       accent: "cyan"
@@ -181,15 +154,10 @@ window.YEAR_REVIEW = Object.freeze({
       shortLabel: "Building Frank",
       month: "December 2026",
       monthShort: "December",
-      period: "December 2026",
-      why:
-        "I built a public artifact that shows how I work, not just what I say about it.",
+      period: "December",
       contribution: [
-        "I configured an OpenCode workspace and built this retrospective with Frank, an AI collaborator. We shaped the narrative, designed the visual system, wrote the interface, tested the site and published the first public version in December 2026.",
-        "I kept the process visible in the site itself. The evidence, the choices and the limits are part of the result."
+        "I customized an OpenCode development environment I call Frank and used it to build, test, and publish the retrospective you're reading."
       ],
-      result:
-        "The retrospective became the clearest demonstration of the practice it describes.",
       keywords: ["OpenCode", "Frank", "Publication"],
       themeLinks: [],
       feature: {
@@ -228,9 +196,9 @@ window.YEAR_REVIEW = Object.freeze({
       title: "Evidence under real constraints",
       deck:
         "I start with the decision a system has to support, then ask what evidence can carry it.",
-      keywords: ["Public administration", "Socioeducational system", "Evidence"],
+      keywords: ["Public administration", "Juvenile justice", "Evidence"],
       narrative: [
-        "My research practice starts with the problem, not the tool. In public administration, assessment shapes what a system can see and which decisions become possible. In the socioeducational system, records, interpretation and oversight form one chain, not separate forms.",
+        "My research practice starts with the problem, not the tool. In public administration, assessment shapes what a system can see and which decisions become possible. In the juvenile justice system, records, interpretation and oversight form one chain, not separate forms.",
         "I care about information that can be trusted, protected and explained. The question is rarely whether data exists. It is whether the evidence can support a decision and remain open to challenge."
       ],
       focus: [
@@ -599,8 +567,6 @@ window.YEAR_REVIEW = Object.freeze({
     printLabel: "Print / save as PDF",
     momentLabel: "Moment",
     themeLabel: "Theme",
-    whyLabel: "Why it mattered",
-    resultLabel: "Result",
     relatedThemeLabel: "Related theme",
     relatedMomentsLabel: "Related moments",
     openMomentLabel: "Open moment",

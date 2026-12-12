@@ -19,12 +19,12 @@ This checklist protects the review's data integrity. The public candidate uses o
 
 | Moment | Public reference | Status |
 | --- | --- | --- |
-| Evaluating LLMs | From February 2026, technical review in November 2026 | Supplied for review |
-| Designing Better Information Flows | July 2026 | Supplied for review |
-| Building an Evidence Base for Public Safety | Throughout 2026, seminar in November 2026 | Supplied for review |
-| From Records to a Working Prototype | Staged development, integration tested in November 2026 | Supplied for review |
-| Semantic Disguises and Cognitive Firewalls | Research through 2026, manuscript revision in December 2026 | Supplied for review |
-| Building Frank, Then Building With Him | December 2026 | Supplied for review |
+| Evaluating LLMs | From February, technical reviews later in the year | Supplied by author |
+| Designing Better Information Flows | July presentation | Supplied by author |
+| Building an Evidence Base for Public Safety | Throughout 2026, November seminar | Supplied by author |
+| From Records to a Working Prototype | In stages, November integration tests | Supplied by author |
+| Semantic Disguises and Cognitive Firewalls | Throughout 2026, December manuscript revision | Supplied by author |
+| Building Frank, Then Building With Him | December | Supplied by author |
 
 No day-level dates are used in the six moments.
 
@@ -33,13 +33,13 @@ No day-level dates are used in the six moments.
 | Claim | Public treatment | Open item |
 | --- | --- | --- |
 | LLM evaluation and technical review | Generic description, no platform name | Confirm scope can remain generic |
-| July information pilot | Proposal at the reviewed stage | Confirm pilot status and presentation details |
-| Public Safety assessment | CRISP/UFMG, prison and socioeducational systems of Minas Gerais | Confirm institutional credit wording |
-| Structured database | Collective project result, with the author's contribution bounded to planning, monitoring, oversight and validation | Confirm collective/individual wording |
+| July information pilot | Proposal with a pilot designed to test the approach | Confirm pilot status and presentation details |
+| Public Safety assessment | Statewide assessment led by CRISP/UFMG in Minas Gerais, Brazil, with the author's juvenile justice component | Confirm institutional credit wording |
+| Structured dataset | Collective project result, with the author's contribution bounded to planning and oversight | Confirm collective/individual wording |
 | November seminar | Milestone of the Public Safety work | Confirm day, venue and approved public material |
-| Digital Case Management prototype | Conceptual walkthrough, synthetic data | Confirm demonstrated functions and synthetic status |
-| Cognitive firewall | Proposal in development, manuscript revision in December | Confirm editorial status and public links |
-| Frank build | OpenCode and Frank named, no costs or usage metrics | Confirm public naming and omission of metrics |
+| Digital Case Management prototype | Backend integration, synthetic records, retrieval, update and tracking | Confirm demonstrated functions and synthetic status |
+| Cognitive firewall | Revised manuscript and layered checks proposal | Confirm editorial status and public links |
+| Frank build | Frank is the OpenCode development environment; no costs or usage metrics | Confirm public credit and omission of metrics |
 
 ## Discretion
 
@@ -50,7 +50,7 @@ No day-level dates are used in the six moments.
 
 ## Language
 
-- English is the primary version.
+- English remains the primary version, confirmed by the author on 12 December 2026.
 - The content model records `availableLocales: ["en"]` and `pendingLocales: ["pt"]`.
 - No language control is exposed because the Portuguese translation is not complete or reviewed.
 - A Portuguese version must translate buttons, accessibility labels and interactive messages before the control can be shown.
@@ -71,7 +71,7 @@ No day-level dates are used in the six moments.
 - [ ] CRISP/UFMG wording and credit are approved.
 - [ ] Technical review wording is approved without platform names.
 - [ ] Frank and OpenCode naming is approved.
-- [ ] Portuguese translation decision is recorded.
+- [x] Portuguese translation decision is recorded: English remains primary, Portuguese is pending and the selector stays hidden.
 - [ ] Author approves publication.
 
 **Reviewed by:** ____________________  **Date:** ____________

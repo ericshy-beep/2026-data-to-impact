@@ -88,12 +88,10 @@ tests.push(test("exactly six moments in the editorial order", () => {
   });
 }));
 
-tests.push(test("each moment has month, why, contribution and result", () => {
+tests.push(test("each moment has month, period and contribution", () => {
   for (const moment of DATA.moments) {
     assert(moment.month && moment.monthShort && moment.period, `${moment.id}: month fields`);
-    assert(moment.why.length > 20, `${moment.id}: why`);
     assert(moment.contribution.length >= 1 && moment.contribution.every((p) => p.length > 40), `${moment.id}: contribution`);
-    assert(moment.result.length > 20, `${moment.id}: result`);
     assert(moment.keywords.length >= 2, `${moment.id}: keywords`);
     assert(Array.isArray(moment.themeLinks), `${moment.id}: theme links`);
   }
@@ -101,26 +99,26 @@ tests.push(test("each moment has month, why, contribution and result", () => {
 
 tests.push(test("months match the supplied milestone references", () => {
   const [llms, flows, safety, prototype, firewalls, frank] = DATA.moments;
-  assert(/February/.test(llms.month) && /November/.test(llms.period), "LLM work period");
-  assert(/July/.test(flows.month), "information flows month");
-  assert(/November/.test(safety.month) && /Throughout 2026/.test(safety.period) && /November/.test(safety.period), "public safety period");
-  assert(/November/.test(prototype.month) && /Staged/.test(prototype.period) && /November/.test(prototype.period), "prototype period");
-  assert(/December/.test(firewalls.month) && /2026/.test(firewalls.period) && /December/.test(firewalls.period), "firewall period");
-  assert(/December 2026/.test(frank.month), "Frank month");
+  assert(/February/.test(llms.month) && /From February/.test(llms.period), "LLM work period");
+  assert(/July/.test(flows.month) && /July presentation/.test(flows.period), "information flows period");
+  assert(/November/.test(safety.month) && /Throughout 2026/.test(safety.period) && /November seminar/.test(safety.period), "public safety period");
+  assert(/November/.test(prototype.month) && /In stages/.test(prototype.period) && /November integration tests/.test(prototype.period), "prototype period");
+  assert(/December/.test(firewalls.month) && /Throughout 2026/.test(firewalls.period) && /December manuscript revision/.test(firewalls.period), "firewall period");
+  assert(/December/.test(frank.month) && /^December$/.test(frank.period), "Frank period");
 }));
 
 tests.push(test("moment copy contains no exact day claims", () => {
   const dayPattern = new RegExp("\\b\\d{1,2}\\s+(January|February|March|April|May|June|July|August|September|October|November|December)\\b");
   for (const moment of DATA.moments) {
-    const copy = [moment.month, moment.monthShort, moment.period, moment.why, ...moment.contribution, moment.result].join(" ");
+    const copy = [moment.month, moment.monthShort, moment.period, ...moment.contribution].join(" ");
     assert(!dayPattern.test(copy), `${moment.id}: exact day found`);
   }
 }));
 
 tests.push(test("Public Safety carries the authorized CRISP/UFMG highlight", () => {
   const safety = DATA.moments.find((m) => m.id === "moment-public-safety");
-  const text = [safety.title, safety.why, ...safety.contribution, safety.result, JSON.stringify(safety.feature)].join(" ");
-  for (const term of ["CRISP/UFMG", "Public Safety", "socioeducational", "Minas Gerais", "structured database", "collective result", "planning", "monitoring", "oversight", "validation", "November seminar"]) {
+  const text = [safety.title, ...safety.contribution, JSON.stringify(safety.feature)].join(" ");
+  for (const term of ["CRISP/UFMG", "Public Safety", "juvenile justice", "statewide assessment", "Minas Gerais", "Brazil", "structured dataset", "plan", "oversee", "collective result", "November seminar"]) {
     assert(text.toLowerCase().includes(term.toLowerCase()), `Public Safety is missing: ${term}`);
   }
 }));

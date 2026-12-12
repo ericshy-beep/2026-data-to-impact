@@ -41,7 +41,9 @@ lines.push("- Five thematic chapters provide navigation by theme.");
 lines.push("- The visual system, opening orbit animation, typography, gold and cyan palette, keyboard shortcuts, direct links, reduced-motion support, walkthrough and Raul illustration are preserved.");
 lines.push("- Dates are limited to the month references supplied for this revision.");
 lines.push("- The external review platform and internal system names are withheld.");
-lines.push("- English is the primary version. The Portuguese translation is not complete or reviewed, so the language control remains hidden.");
+lines.push("- English is the primary version, confirmed by the author on 12 December 2026. The Portuguese translation is not complete or reviewed, so the language control remains hidden.");
+lines.push("");
+lines.push("The six moment paragraphs below are the author's supplied text. The previous editorial why and result lines were removed so the public copy contains no additional claims.");
 lines.push("");
 lines.push("## Six moments");
 lines.push("");
@@ -51,13 +53,9 @@ for (const moment of DATA.moments) {
   lines.push("");
   lines.push(`**When:** ${moment.period}`);
   lines.push("");
-  lines.push(`**Why it mattered:** ${moment.why}`);
-  lines.push("");
   for (const p of moment.contribution) {
     lines.push(paragraph(p));
   }
-  lines.push(`**Result:** ${moment.result}`);
-  lines.push("");
   if (moment.feature) {
     lines.push(`**${moment.feature.eyebrow}: ${moment.feature.title}**`);
     lines.push("");
@@ -119,28 +117,28 @@ lines.push("### Dates");
 lines.push("");
 lines.push("- Confirm the exact day and venue of the July presentation, if they should be named.");
 lines.push("- Confirm the exact day and venue of the November seminar, if they should be named.");
-lines.push("- Confirm whether the February to November QA sequence needs day-level dates. The candidate uses month references only.");
-lines.push("- Confirm the exact date of the prototype integration test, if it should be named.");
+lines.push("- Confirm whether the QA technical reviews need a named month beyond `later in the year`.");
+lines.push("- Confirm the exact date of the prototype integration tests, if it should be named.");
 lines.push("");
 lines.push("### Results and attributions");
 lines.push("");
 lines.push("- Confirm the manuscript status beyond the December revision. The candidate does not claim publication or acceptance.");
-lines.push("- Confirm that the structured database is a project deliverable and that the collective/individual wording matches the project record.");
-lines.push("- Confirm public links or materials for the seminar and the structured database before adding any link.");
-lines.push("- Confirm that the July information pilot was a proposal at the reviewed stage.");
+lines.push("- Confirm that the structured dataset is a project deliverable and that the collective/individual wording matches the project record.");
+lines.push("- Confirm public links or materials for the seminar and the structured dataset before adding any link.");
+lines.push("- Confirm that the July information proposal and its pilot are described at the approved stage.");
 lines.push("- Confirm that the technical review can remain described generically, without platform or queue names.");
 lines.push("");
 lines.push("### Discretion and credit");
 lines.push("");
 lines.push("- Confirm that the external review platform and internal system identifiers remain withheld.");
 lines.push("- Confirm the authorized form of the CRISP/UFMG identification and any required credit line.");
-lines.push("- Confirm whether Frank and OpenCode may be named publicly as described in moment 6.");
+lines.push("- Confirm the public credit line for Frank as the OpenCode development environment.");
 lines.push("- Confirm whether any costs, usage metrics or additional technical details of the Frank build may be published. The candidate omits them.");
 lines.push("");
 lines.push("### Language");
 lines.push("");
+lines.push("- English remains the primary version, confirmed by the author on 12 December 2026.");
 lines.push("- Portuguese translation is not complete or reviewed. The selector is hidden in this candidate.");
-lines.push("- Confirm that English remains the primary version for Handshake submission.");
 lines.push("");
 lines.push("## Discretion audit");
 lines.push("");
@@ -150,7 +148,7 @@ lines.push("This candidate removes the external platform name from content, meta
 lines.push("");
 lines.push("## Language status");
 lines.push("");
-lines.push("The content model reports `availableLocales: [\"en\"]` and `pendingLocales: [\"pt\"]`. The document language is `en`. No language selector is exposed because a complete, reviewed Portuguese translation does not exist. This follows the requirement to keep the control hidden when translation is incomplete.");
+lines.push("The content model reports `availableLocales: [\"en\"]` and `pendingLocales: [\"pt\"]`. The document language is `en`. The author confirmed on 12 December 2026 that English remains the primary version. No language selector is exposed because a complete, reviewed Portuguese translation does not exist. This follows the requirement to keep the control hidden when translation is incomplete.");
 lines.push("");
 lines.push("## Approval checklist");
 lines.push("");
@@ -159,7 +157,7 @@ lines.push("- [ ] Every open date, result and attribution has been confirmed or 
 lines.push("- [ ] CRISP/UFMG wording and credit are approved.");
 lines.push("- [ ] Technical review wording is approved without platform names.");
 lines.push("- [ ] Frank and OpenCode naming is approved.");
-lines.push("- [ ] Portuguese translation decision is recorded.");
+lines.push("- [x] Portuguese translation decision is recorded: English remains primary, Portuguese is pending and the selector stays hidden.");
 lines.push("- [ ] Author approves publication of the candidate.");
 lines.push("");
 
