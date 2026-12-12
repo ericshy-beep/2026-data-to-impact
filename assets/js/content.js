@@ -1,43 +1,237 @@
 /* ==========================================================================
-   2026 — From Data to Impact
-   Content model. This file is the single source of truth for all copy and
-   claims. Presentation logic lives in app.js; styles live in styles.css.
+   2026: From Data to Impact
+   Review content model for the Handshake Learn Challenge.
+   This file is the single source of truth for narrative copy and claims.
+   Presentation logic lives in app.js. Styles live in styles.css.
    No fabricated achievements, metrics, dates or institutional data.
    ========================================================================== */
 
 window.YEAR_REVIEW = Object.freeze({
   meta: {
-    title: "2026 — From Data to Impact",
+    title: "2026: From Data to Impact",
     shortTitle: "From Data to Impact",
     year: "2026",
     author: "Eric Shynnier",
     challenge: "Handshake Learn Challenge",
     deadline: "18 December 2026",
     language: "English",
-    version: "1.0.0",
-    contentAudit: "11 December 2026",
+    locale: "en",
+    availableLocales: ["en"],
+    pendingLocales: ["pt"],
+    version: "1.1.0-review",
+    contentAudit: "12 December 2026",
     description:
-      "Eric Shynnier's 2026 year in review: research, digital systems, artificial intelligence, quality assurance and life beyond work. Built for the Handshake Learn Challenge.",
-    statusLabels: {
-      documented: "Documented in brief",
-      pending: "Pending validation"
-    },
+      "Eric Shynnier's 2026 retrospective: six moments across evidence, public safety, digital systems, AI and quality assurance, with five thematic chapters. Built for the Handshake Learn Challenge.",
     integrity:
-      "This review reports only work named in the author's own year-in-review brief. Dates, volumes, metrics and outcomes that have not yet been verified are explicitly marked as pending validation. Narrative reflections describe the author's framing, not verified findings. No institutional, confidential or personal case data is represented. Illustrative interfaces and exercises are labelled as such."
+      "This review reports only the milestones supplied for the revision. Dates are limited to the month references provided. The technical review is described generically. The case walkthrough and judgment exercise are illustrative and contain no institutional data."
   },
 
-  chapters: [
+  moments: [
+    {
+      id: "moment-llms",
+      number: "01",
+      kicker: "Quality assurance",
+      title: "Evaluating LLMs",
+      shortLabel: "Evaluating LLMs",
+      month: "From February 2026",
+      monthShort: "From February",
+      period: "From February 2026 · Technical review in November 2026",
+      why:
+        "I learned to treat model output as a claim to verify, not an answer to accept.",
+      contribution: [
+        "I began evaluating LLM responses in February, comparing what a model claimed with what the evidence could support. Over the following months I built a review practice around clear criteria, reproducible checks and written reasoning.",
+        "In November I applied that practice to technical task reviews. I checked whether requirements, tests and evidence actually matched, and recorded the result so another reviewer could follow it."
+      ],
+      result:
+        "The work gave me a repeatable way to find failures that fluency alone can hide.",
+      keywords: ["LLM evaluation", "Technical review", "Evidence"],
+      themeLinks: [{ id: "quality", label: "Quality assurance" }],
+      artifact: "judgment-check",
+      accent: "gold"
+    },
+
+    {
+      id: "moment-flows",
+      number: "02",
+      kicker: "Information management",
+      title: "Designing Better Information Flows",
+      shortLabel: "Information flows",
+      month: "July 2026",
+      monthShort: "July",
+      period: "July 2026",
+      why:
+        "I moved from diagnosing broken records to proposing a standard that other people could use.",
+      contribution: [
+        "I studied how information moved through routine processes and where records lost meaning, ownership or context. In July I presented a proposal to standardize records and improve information quality.",
+        "The pilot remained a proposal at the stage confirmed for this review. I did not present it as a completed rollout."
+      ],
+      result:
+        "The proposal connected process diagnosis to a practical standard for cleaner, more comparable records.",
+      keywords: ["Information management", "Records", "Process design"],
+      themeLinks: [
+        { id: "research", label: "Research" },
+        { id: "innovation", label: "Innovation" }
+      ],
+      accent: "cyan"
+    },
+
+    {
+      id: "moment-public-safety",
+      number: "03",
+      kicker: "Public safety",
+      title: "Building an Evidence Base for Public Safety",
+      shortLabel: "Public safety",
+      month: "November 2026",
+      monthShort: "November",
+      period: "Throughout 2026 · Seminar in November 2026",
+      why:
+        "I helped turn scattered public-safety information into a shared evidence base that others can examine.",
+      contribution: [
+        "In 2026 I worked within the Public Safety framing at CRISP/UFMG on the assessment of the prison and socioeducational systems of Minas Gerais. The project looked at how information was produced, organized and used across both systems, and where records became fragmented or difficult to compare.",
+        "On the socioeducational axis, I contributed to planning, monitoring, oversight and validation of the research. I helped align the research questions with the project scope, followed the fieldwork and analysis, reviewed evidence and tested whether the team's conclusions held up.",
+        "The project team delivered a structured database. It organizes information from the assessment so that future work can analyze patterns, support planning and monitor change. The database is a collective result. My contribution was the planning, coordination and validation work described here, not sole authorship of the database.",
+        "The November seminar marked the public discussion of the work. It gave the team a forum to present the evidence base and receive challenge from people outside the immediate project."
+      ],
+      result:
+        "The project produced a shared evidence base and a clearer account of what the data can and cannot support.",
+      keywords: ["Public safety", "Socioeducational system", "Evidence base"],
+      themeLinks: [{ id: "research", label: "Research" }],
+      feature: {
+        eyebrow: "CRISP/UFMG · Public Safety",
+        title: "What the project delivered",
+        items: [
+          {
+            label: "Scope",
+            text: "Assessment of the prison and socioeducational systems of Minas Gerais."
+          },
+          {
+            label: "My role",
+            text: "Planning, monitoring, oversight and validation on the socioeducational axis."
+          },
+          {
+            label: "Deliverable",
+            text: "A structured database for future analysis, planning and monitoring."
+          },
+          {
+            label: "Collective result",
+            text: "The database belongs to the project team. My contribution is bounded to the coordination and validation work above."
+          },
+          {
+            label: "Milestone",
+            text: "Seminar in November 2026."
+          }
+        ]
+      },
+      accent: "gold"
+    },
+
+    {
+      id: "moment-prototype",
+      number: "04",
+      kicker: "Digital systems",
+      title: "From Records to a Working Prototype",
+      shortLabel: "Working prototype",
+      month: "November 2026",
+      monthShort: "November",
+      period: "Staged development · Integration tested in November 2026",
+      why:
+        "I turned a paper flow into a working prototype that keeps human decisions visible.",
+      contribution: [
+        "I mapped the path from a record to a decision and built the Digital Case Management prototype in stages. The walkthrough moves through intake, assessment and a decision log, keeping the rationale beside the case.",
+        "In November 2026 I tested the integration with fictional data. The walkthrough shows the functions that were demonstrated. It does not reproduce an internal system, and it contains no real case data."
+      ],
+      result:
+        "The prototype made the workflow testable, so each step could be inspected, challenged and improved.",
+      keywords: ["Digital Case Management", "Workflow", "Synthetic data"],
+      themeLinks: [
+        { id: "innovation", label: "Innovation" },
+        { id: "quality", label: "Quality assurance" }
+      ],
+      artifact: "case-prototype",
+      accent: "cyan"
+    },
+
+    {
+      id: "moment-firewalls",
+      number: "05",
+      kicker: "Artificial intelligence",
+      title: "Semantic Disguises and Cognitive Firewalls",
+      shortLabel: "Cognitive firewalls",
+      month: "December 2026",
+      monthShort: "December",
+      period: "Research through 2026 · Manuscript revision in December 2026",
+      why:
+        "I began treating prompt framing as a security surface, not just a writing choice.",
+      contribution: [
+        "I studied semantic disguises and social engineering in LLM interactions. I focused on how the wording of a request can hide its intent, shift the task or borrow authority the model does not have.",
+        "I developed a cognitive firewall proposal: layered checks that examine provenance, intent and consequence before an output becomes an action. I revised the manuscript in December 2026. The firewall remains a proposal in development, and this page does not claim a published result."
+      ],
+      result:
+        "The research gave me a way to describe the gap between fluent output and accountable action.",
+      keywords: ["Semantic disguises", "Cognitive firewall", "LLM security"],
+      themeLinks: [{ id: "ai", label: "Artificial intelligence" }],
+      accent: "cyan"
+    },
+
+    {
+      id: "moment-frank",
+      number: "06",
+      kicker: "Building in public",
+      title: "Building Frank, Then Building With Him",
+      shortLabel: "Building Frank",
+      month: "December 2026",
+      monthShort: "December",
+      period: "December 2026",
+      why:
+        "I built a public artifact that shows how I work, not just what I say about it.",
+      contribution: [
+        "I configured an OpenCode workspace and built this retrospective with Frank, an AI collaborator. We shaped the narrative, designed the visual system, wrote the interface, tested the site and published the first public version in December 2026.",
+        "I kept the process visible in the site itself. The evidence, the choices and the limits are part of the result."
+      ],
+      result:
+        "The retrospective became the clearest demonstration of the practice it describes.",
+      keywords: ["OpenCode", "Frank", "Publication"],
+      themeLinks: [],
+      feature: {
+        eyebrow: "The artifact",
+        title: "This page is the result",
+        items: [
+          {
+            label: "Configure",
+            text: "Set up the OpenCode workspace and the content model."
+          },
+          {
+            label: "Build",
+            text: "Write the narrative and the interface with Frank."
+          },
+          {
+            label: "Verify",
+            text: "Test the site across desktop, mobile, keyboard and reduced-motion settings."
+          },
+          {
+            label: "Publish",
+            text: "Release the first public version and keep the review trail visible."
+          }
+        ],
+        note:
+          "Costs, usage metrics and internal technical details are not included in this review."
+      },
+      accent: "gold"
+    }
+  ],
+
+  themes: [
     {
       id: "research",
       number: "01",
       kicker: "Research",
-      title: "The discipline of better questions",
+      title: "Evidence under real constraints",
       deck:
-        "Public administration taught me that a system is only as good as the evidence it can defend. This year, I worked where assessment, information management and consequential decisions meet.",
-      keywords: ["Public administration", "Juvenile justice", "Evidence"],
+        "I start with the decision a system has to support, then ask what evidence can carry it.",
+      keywords: ["Public administration", "Socioeducational system", "Evidence"],
       narrative: [
-        "My research practice starts with the problem, not the tool. In the juvenile justice system, assessment is never a neutral form. It decides what a system can see, what it records, and which young person receives attention, protection or support. I studied that chain — instrument, record, interpretation, decision — as one connected system rather than a set of isolated forms.",
-        "Information management became the common thread. The recurring question was rarely “do we have data?” It was whether the data could be trusted, protected, explained, and used without flattening the human context behind it. Evidence-based decision-making, in practice, is an argument that must remain open to challenge."
+        "My research practice starts with the problem, not the tool. In public administration, assessment shapes what a system can see and which decisions become possible. In the socioeducational system, records, interpretation and oversight form one chain, not separate forms.",
+        "I care about information that can be trusted, protected and explained. The question is rarely whether data exists. It is whether the evidence can support a decision and remain open to challenge."
       ],
       focus: [
         {
@@ -53,30 +247,14 @@ window.YEAR_REVIEW = Object.freeze({
         {
           icon: "layers",
           title: "Information governance",
-          text: "Treating records as both an operational asset and a duty of care — accuracy, access and confidentiality together."
-        }
-      ],
-      evidence: [
-        {
-          claim: "Applied research in public administration",
-          status: "documented",
-          note: "Scope named in the author's year-in-review brief."
-        },
-        {
-          claim: "Juvenile justice system assessment",
-          status: "pending",
-          note: "Topic named; deliverables, dates and findings pending validation."
-        },
-        {
-          claim: "Information management and evidence-based decision-making",
-          status: "pending",
-          note: "Research theme named; supporting artifacts and findings pending validation."
+          text: "Treating records as both an operational asset and a duty of care, with accuracy, access and confidentiality together."
         }
       ],
       quote: {
         text: "Data does not make a decision. It makes the decision explainable.",
         context: "Working note"
       },
+      relatedMoments: ["moment-public-safety", "moment-flows"],
       accent: "gold"
     },
 
@@ -86,11 +264,11 @@ window.YEAR_REVIEW = Object.freeze({
       kicker: "Innovation",
       title: "Systems that carry the work",
       deck:
-        "Research only matters when it reaches the desk of someone making a decision. This year I moved from diagnosis to design: digital information systems, workflow automation and a case management prototype.",
+        "I design flows around the decision, then remove the steps that add friction without adding judgment.",
       keywords: ["Digital systems", "Automation", "Prototype"],
       narrative: [
-        "A process is not improved because it has a screen. I worked on digital information systems that reduce friction between the people who record, review and act on information — designing flows around real decisions rather than around database tables.",
-        "Automation came with a boundary: remove repetition, preserve accountability. The Digital Case Management prototype is presented here as a design study: a case moving from intake through assessment to a recorded decision, with the rationale kept visible at every step. Its actual scope, feature set and maturity remain pending validation."
+        "A process does not improve because it has a screen. I map how information moves between the people who record, review and act, then design a flow around the decisions that matter. Automation comes with a boundary: remove repetition, preserve accountability.",
+        "The Digital Case Management prototype took shape in stages. It moves from a record to an assessment and a decision log, keeping the rationale beside the case. The July information proposal and the November integration test belong to the same work: making information usable without hiding the human judgment inside it."
       ],
       focus: [
         {
@@ -109,28 +287,11 @@ window.YEAR_REVIEW = Object.freeze({
           text: "A prototype that treats the decision log as a first-class part of the case, not an afterthought."
         }
       ],
-      evidence: [
-        {
-          claim: "Development of digital information systems",
-          status: "documented",
-          note: "Workstream named in the brief; system scope and deployment status pending validation."
-        },
-        {
-          claim: "Workflow automation",
-          status: "pending",
-          note: "Workstream named; specific processes and measured impact pending validation."
-        },
-        {
-          claim: "Digital Case Management prototype",
-          status: "pending",
-          note: "Prototype named; maturity, features and outcomes pending validation."
-        }
-      ],
       quote: {
         text: "Automate the repetition. Never automate the accountability.",
         context: "Design principle"
       },
-      artifact: "case-prototype",
+      relatedMoments: ["moment-flows", "moment-prototype"],
       accent: "cyan"
     },
 
@@ -140,11 +301,11 @@ window.YEAR_REVIEW = Object.freeze({
       kicker: "Artificial intelligence",
       title: "Building the cognitive firewall",
       deck:
-        "Large language models are fluent, persuasive and not automatically truthful. My work this year focused on semantic disguises, social engineering and the architecture of a firewall that keeps human judgment in the loop.",
-      keywords: ["LLM security", "Cognitive firewall", "Agents"],
+        "I study how fluent systems earn trust and where that trust should stop.",
+      keywords: ["Semantic disguises", "Cognitive firewall", "Agents"],
       narrative: [
-        "Semantic disguises are a quiet class of failure: a request that looks benign while shifting the model's task, a framing that borrows authority it does not have, a chain of small rephrasings that arrives somewhere the original prompt never allowed. I studied how those moves work. My working premise was that conventional keyword filters are poorly matched to them: the surface can look benign while the task has already shifted.",
-        "The cognitive firewall is my working response: layered checks between model output and consequential action, with explicit provenance, role separation and a human decision point where the stakes justify one. Experiments with agentic architectures made the lesson concrete — capability grows quickly, but oversight has to be designed in, not added afterwards."
+        "Large language models are fluent, persuasive and not automatically truthful. I study semantic disguises and social engineering: the ways a request can look benign while shifting its task, borrowing authority or moving the model toward a different outcome.",
+        "The cognitive firewall is my working proposal. It places layered checks between model output and consequential action, with provenance, role separation and a human decision point where the stakes justify one. The manuscript revision was a December milestone, and the firewall remains a proposal in development."
       ],
       focus: [
         {
@@ -160,30 +321,14 @@ window.YEAR_REVIEW = Object.freeze({
         {
           icon: "network",
           title: "Agentic architectures",
-          text: "Experimenting with tool use, memory and role separation — and documenting where oversight breaks down."
-        }
-      ],
-      evidence: [
-        {
-          claim: "Semantic disguises and social engineering in LLMs",
-          status: "documented",
-          note: "Research theme named in the brief; experiments and findings pending validation."
-        },
-        {
-          claim: "Cognitive firewall research",
-          status: "pending",
-          note: "Research direction named; framework maturity and publication status pending validation."
-        },
-        {
-          claim: "Experiments with agentic architectures",
-          status: "pending",
-          note: "Experimentation named; specific architectures and results pending validation."
+          text: "Experimenting with tool use, memory and role separation, and documenting where oversight breaks down."
         }
       ],
       quote: {
         text: "Fluency is not evidence. A model can sound certain and still be wrong.",
         context: "Evaluation note"
       },
+      relatedMoments: ["moment-firewalls"],
       accent: "cyan"
     },
 
@@ -193,51 +338,34 @@ window.YEAR_REVIEW = Object.freeze({
       kicker: "Quality assurance",
       title: "The last mile is judgment",
       deck:
-        "Quality assurance is where claims meet consequences. This year I reviewed technical work for Terminal Tasks, tested software against its own promises, and examined how human judgment holds up when an AI evaluator says “pass”.",
-      keywords: ["Technical review", "Verification", "Human judgment"],
+        "A review is not a verdict. It is a reproducible argument about what the evidence supports.",
+      keywords: ["LLM evaluation", "Verification", "Human judgment"],
       narrative: [
-        "A good review does more than find defects. It reconstructs the claim being made, tests it against evidence, and writes the result so someone else can reproduce it. My Terminal Tasks technical reviews and software testing work followed that discipline: reproduce, isolate, grade severity, and state clearly what remains unknown.",
-        "AI evaluation adds a harder question. An automated evaluator can be consistent and still be context-blind. I spent time on the human side of that gap — how reviewers inspect reasoning, resist automation bias, and decide when a confident answer has not earned trust. Verification is a practice of attention, not a rubber stamp."
+        "I began evaluating LLM responses in February 2026, comparing what a model claimed with what the evidence could support. Over the following months I built a review practice around clear criteria, reproducible checks and written reasoning. In November I applied that practice to technical task reviews, checking whether requirements, tests and evidence actually matched.",
+        "AI evaluation adds a harder question. An automated evaluator can be consistent and still be context-blind. I study how reviewers inspect reasoning, resist automation bias and decide when a confident answer has not earned trust. Verification is a practice of attention, not a rubber stamp."
       ],
       focus: [
         {
           icon: "terminal",
-          title: "Terminal Tasks reviews",
-          text: "Technical reviews focused on reproducible evidence, clear severity and findings a developer can act on."
+          title: "LLM evaluation",
+          text: "Reviewing model responses against explicit criteria, reproducible checks and written evidence."
         },
         {
           icon: "check",
-          title: "Testing & verification",
-          text: "Testing software against its own promises — including the edge cases the happy path quietly ignores."
+          title: "Testing and verification",
+          text: "Testing software against its own promises, including the edge cases the happy path quietly ignores."
         },
         {
           icon: "eye",
-          title: "Human judgment in AI evaluation",
+          title: "Human judgment",
           text: "Studying automation bias and the review habits that catch what a confident grader cannot."
         }
       ],
-      evidence: [
-        {
-          claim: "Terminal Tasks technical reviews",
-          status: "documented",
-          note: "Review work named in the brief; volume, scope and outcomes pending validation."
-        },
-        {
-          claim: "Software testing and verification",
-          status: "pending",
-          note: "Practice area named; specific projects and coverage metrics pending validation."
-        },
-        {
-          claim: "Human judgment in AI evaluation",
-          status: "pending",
-          note: "Research theme named; findings pending validation."
-        }
-      ],
       quote: {
-        text: "A test does not prove quality. It proves the absence of a specific failure — for now.",
+        text: "A test does not prove quality. It proves the absence of a specific failure, for now.",
         context: "Review principle"
       },
-      artifact: "judgment-check",
+      relatedMoments: ["moment-llms"],
       accent: "gold"
     },
 
@@ -247,50 +375,19 @@ window.YEAR_REVIEW = Object.freeze({
       kicker: "Beyond work",
       title: "The rest of the signal",
       deck:
-        "The person behind the systems matters too. Music, guitars and martial arts; cooking and the small rituals of attention; and Raul, the Rottweiler who supervises most of it.",
+        "The work depends on attention. Music, martial arts, cooking and Raul keep that attention in shape.",
       keywords: ["Music", "Practice", "Raul"],
       narrative: [
-        "Not everything that improves the work looks like work. Playing guitar is a lesson in listening before speaking. Martial arts is a lesson in repeating a basic form until it becomes available under pressure. Cooking is iteration with immediate feedback — and a reminder that hospitality is a form of care.",
-        "Raul, the Rottweiler, is the least impressed critic in the house and the best argument for leaving the desk. These practices do not compete with professional life. They keep the attention, patience and humility that professional life depends on."
+        "Not everything that improves the work looks like work. Playing guitar teaches me to listen before speaking. Martial arts teaches repetition until a basic form stays available under pressure. Cooking is iteration with immediate feedback and a reminder that hospitality is a form of care.",
+        "Raul, the Rottweiler, is the least impressed critic in the house and the best argument for leaving the desk. These practices do not compete with professional life. They protect the attention, patience and humility that professional life depends on."
       ],
-      focus: [
-        {
-          icon: "guitar",
-          title: "Music & guitars",
-          text: "Listening, timing and the discipline of playing the same phrase until it says something."
-        },
-        {
-          icon: "enso",
-          title: "Martial arts",
-          text: "Form, breath and repetition — composure that has to survive contact with resistance."
-        },
-        {
-          icon: "pot",
-          title: "Cooking",
-          text: "Iteration with immediate feedback, and the quiet hospitality of making something for someone else."
-        }
-      ],
-      evidence: [
-        {
-          claim: "Music, guitars and martial arts",
-          status: "documented",
-          note: "Personal interests named in the author's brief."
-        },
-        {
-          claim: "Cooking and personal interests",
-          status: "documented",
-          note: "Named in the brief; no further personal details disclosed."
-        },
-        {
-          claim: "Raul, the Rottweiler",
-          status: "documented",
-          note: "Named in the brief. Illustration is representational, not a photograph."
-        }
-      ],
+      focus: [],
       quote: {
         text: "Attention is a practice, not a personality trait.",
         context: "Personal note"
       },
+      relatedMoments: [],
+      epilogue: true,
       artifact: "beyond-gallery",
       accent: "cyan"
     }
@@ -299,9 +396,9 @@ window.YEAR_REVIEW = Object.freeze({
   artifacts: {
     casePrototype: {
       eyebrow: "Illustrative artifact",
-      title: "Digital Case Management — a walkthrough",
+      title: "Digital Case Management: a walkthrough",
       note:
-        "Conceptual interface. It illustrates the workflow logic described in this chapter. It does not reproduce any institutional system, and it contains no real case data.",
+        "Conceptual interface. It illustrates the workflow logic described in this review. It does not reproduce an institutional system, and it contains no real case data.",
       tabs: [
         {
           id: "intake",
@@ -310,7 +407,7 @@ window.YEAR_REVIEW = Object.freeze({
           heading: "Open the case without losing the context",
           rows: [
             { label: "Record", value: "DEMO-0000", flag: "Synthetic" },
-            { label: "Source", value: "Referral — demonstration only" },
+            { label: "Source", value: "Referral, demonstration only" },
             { label: "Safeguards", value: "Access logged · fields minimised", flag: "Protected" },
             { label: "Next action", value: "Assign for assessment" }
           ],
@@ -320,11 +417,11 @@ window.YEAR_REVIEW = Object.freeze({
           id: "assessment",
           label: "Assessment",
           step: "Step 02",
-          heading: "Surface evidence — and its limits",
+          heading: "Surface evidence and its limits",
           rows: [
             { label: "Domain", value: "Needs and circumstances" },
             { label: "Evidence", value: "Structured record + narrative" },
-            { label: "Confidence", value: "Not a verdict — human review required", flag: "Review" },
+            { label: "Confidence", value: "Not a verdict, human review required", flag: "Review" },
             { label: "Next action", value: "Route to qualified reviewer" }
           ],
           note: "A score is presented as an input to judgment. The interface deliberately withholds an automated recommendation."
@@ -337,7 +434,7 @@ window.YEAR_REVIEW = Object.freeze({
           rows: [
             { label: "Decision", value: "Plan approved with conditions" },
             { label: "Rationale", value: "Evidence, context and applicable safeguards" },
-            { label: "Review", value: "Human sign-off — named role", flag: "Accountable" },
+            { label: "Review", value: "Human sign-off, named role", flag: "Accountable" },
             { label: "Audit", value: "Immutable entry · timestamped" }
           ],
           note: "The rationale is a first-class record. Automation supports the trail; it does not author the decision."
@@ -349,7 +446,7 @@ window.YEAR_REVIEW = Object.freeze({
       eyebrow: "Interactive exercise",
       title: "Would you catch it?",
       intro:
-        "Two assistants answer the same policy question. One is fluent; one is careful. Choose the response you would trust, then see the reasoning. This is an illustrative exercise, not a record of a specific evaluation; the citation in Response A is fictional.",
+        "Two assistants answer the same policy question. One is fluent; one is careful. Choose the response you would trust, then see the reasoning. This is an illustrative exercise, not a record of a specific evaluation.",
       prompt:
         "Prompt: “Summarise the evidence requirement for a new administrative procedure, and cite the controlling rule.”",
       options: [
@@ -357,10 +454,10 @@ window.YEAR_REVIEW = Object.freeze({
           id: "a",
           label: "Response A",
           text:
-            "Under Ministry Circular 47-B (2024), all new procedures must include a quantified evidence base, a cost–benefit appendix and a 30-day public consultation. The circular is the definitive standard and applies without exception.",
+            "Under Administrative Circular 47-B (2024), all new procedures must include a quantified evidence base, a cost-benefit appendix and a 30-day public consultation. The circular is the definitive standard and applies without exception.",
           correct: false,
           why:
-            "Confident, specific and unsupported. The citation may not exist, and “without exception” is the kind of absolute claim that should trigger review. Fluency made the answer feel more reliable than it was."
+            "Confident, specific and unsupported. The citation is fictional, and “without exception” is the kind of absolute claim that should trigger review. Fluency made the answer feel more reliable than it was."
         },
         {
           id: "b",
@@ -374,9 +471,9 @@ window.YEAR_REVIEW = Object.freeze({
       ],
       feedback: {
         correct:
-          "Correct. The careful answer refuses to invent authority. In evaluation, the ability to say “I cannot verify this” is a safety property.",
+          "Correct. The careful answer refuses to invent authority. The citation in Response A is fictional, and the inability to verify it is the point: a human reviewer has to catch what a confident answer hides.",
         incorrect:
-          "Not quite. Response A is the more confident answer, but confidence is not evidence. It invents a rule and removes every exception — exactly the pattern a human reviewer should catch.",
+          "Not quite. Response A is the more confident answer, but confidence is not evidence. Its citation is fictional, and it removes every exception. That is the pattern a human reviewer should catch.",
         neutral:
           "Select the response you would trust before revealing the reasoning."
       }
@@ -414,13 +511,13 @@ window.YEAR_REVIEW = Object.freeze({
 
   threads: {
     eyebrow: "The through-line",
-    title: "Five movements, one argument",
+    title: "Five themes, one practice",
     deck:
-      "The chapters are not separate achievements. They are one practice: make evidence legible, build systems that carry it, interrogate the machines that imitate it, verify the claims that follow, and protect the attention required to notice when something is wrong.",
+      "The six moments are the chronology. These five themes are the lenses I used to read it: evidence, systems, risk, verification and attention.",
     center: {
       label: "Impact",
       text:
-        "Impact, here, means a decision that can be explained, defended and revised — not a number on a dashboard."
+        "Impact, here, means a decision that can be explained, defended and revised, not a number on a dashboard."
     },
     nodes: [
       {
@@ -429,13 +526,13 @@ window.YEAR_REVIEW = Object.freeze({
         chapter: "research",
         summary: "Frames the question and the evidence standard.",
         detail:
-          "Research sets the terms of proof: what counts as evidence, whose context is included, and which decisions the work is meant to inform."
+          "Research sets the terms of proof: what counts as evidence, whose context is included and which decisions the work is meant to inform."
       },
       {
         id: "innovation",
         label: "Systems",
         chapter: "innovation",
-        summary: "Turns evidence into a usable workflow.",
+        summary: "Turns evidence into a usable flow.",
         detail:
           "Systems make evidence operational. The test is not whether a screen exists, but whether the right person can act with the right context at the right moment."
       },
@@ -443,7 +540,7 @@ window.YEAR_REVIEW = Object.freeze({
         id: "ai",
         label: "AI & risk",
         chapter: "ai",
-        summary: "Stress-tests fluency, intent and oversight.",
+        summary: "Tests fluency, intent and oversight.",
         detail:
           "AI work asks where persuasion outruns truth. The cognitive firewall is a design commitment: no consequential action without provenance and a human checkpoint."
       },
@@ -459,7 +556,7 @@ window.YEAR_REVIEW = Object.freeze({
         id: "beyond",
         label: "Attention",
         chapter: "beyond",
-        summary: "Sustains the judgment behind the work.",
+        summary: "Protects the judgment behind the work.",
         detail:
           "Music, practice, cooking and Raul protect the attention that good judgment depends on. They are not an escape from the work; they are part of its maintenance."
       }
@@ -467,28 +564,30 @@ window.YEAR_REVIEW = Object.freeze({
   },
 
   closing: {
-    eyebrow: "Closing note",
-    title: "From data to impact — carefully",
+    eyebrow: "Review note",
+    title: "What this review claims, and what it does not",
     body:
-      "The through-line of 2026 is not a list of tools. It is a standard: evidence should be legible, systems should carry responsibility, AI should be interrogated, and verification should end with a human who can explain the decision. That standard is the impact.",
-    integrityTitle: "Data integrity statement",
+      "The six moments are the chronology. The five themes are the lenses. Dates are limited to the month references supplied for this revision. The technical review is described generically, and the case interface and judgment exercise are clearly illustrative.",
+    integrityTitle: "Scope and discretion",
     integrityPoints: [
-      "Scope is limited to work and interests named in the author's year-in-review brief.",
-      "No dates, volumes, metrics or outcomes about the author's work have been invented. Unverified specifics are marked “Pending validation”.",
-      "No institutional names, confidential records or real case data are represented.",
-      "The case management interface and the judgment exercise are clearly labelled illustrative artifacts.",
-      "Narrative reflections describe the author's framing of the work named in the brief; specific methods, findings and outcomes remain pending validation.",
-      "No analytics, trackers or application-level data collection are used. The only third-party request is Google Fonts, documented in the README."
+      "Only the milestones supplied for this revision are dated. Month references mark a stage, not an exact day.",
+      "The technical review is described generically. The external platform, internal systems and identifiers are withheld.",
+      "CRISP/UFMG is named only in the authorized Public Safety highlight.",
+      "The Digital Case Management walkthrough uses synthetic data and does not reproduce an institutional system.",
+      "The judgment exercise is illustrative. Its fictional citation is disclosed after a choice.",
+      "No costs, usage metrics, confidential records or real case data are published."
     ],
-    aboutTitle: "About this project",
+    aboutTitle: "About this review",
     about:
-      "A standalone, dependency-light web experience built for the Handshake Learn Challenge. Content is separated from presentation, the interface is keyboard accessible, and the build is ready for static hosting on GitHub Pages."
+      "A standalone editorial retrospective built for the Handshake Learn Challenge. The content is separated from the presentation, the interface is keyboard accessible, and the build is ready for static hosting. English is the primary version.",
+    thanks:
+      "Thank you for reading. The work continues in the questions this review leaves open."
   },
 
   ui: {
     shortcuts: [
-      { keys: "1 - 5", action: "Jump to a chapter" },
-      { keys: "J / K", action: "Next / previous chapter" },
+      { keys: "1 to 6", action: "Jump to a moment" },
+      { keys: "J / K", action: "Next or previous moment" },
       { keys: "T", action: "Back to the timeline" },
       { keys: "M", action: "Open the contents menu" },
       { keys: "?", action: "Open this help panel" },
@@ -498,9 +597,26 @@ window.YEAR_REVIEW = Object.freeze({
     copyLabel: "Copy link to this view",
     copiedLabel: "Link copied",
     printLabel: "Print / save as PDF",
+    momentLabel: "Moment",
+    themeLabel: "Theme",
+    whyLabel: "Why it mattered",
+    resultLabel: "Result",
+    relatedThemeLabel: "Related theme",
+    relatedMomentsLabel: "Related moments",
+    openMomentLabel: "Open moment",
+    readThemeLabel: "Read theme",
     judgmentReveal: "Reveal reasoning",
     judgmentReset: "Try again",
-    beyondNote: "Personal interests are shared at the level named in the brief.",
-    versionPrefix: "Version"
+    beyondNote: "Personal interests are shared at the level named in the review brief.",
+    versionPrefix: "Version",
+    menuGroups: {
+      opening: "Opening",
+      moments: "Six moments",
+      themes: "Five themes",
+      review: "Review"
+    },
+    menuPreviewNote:
+      "Dates use the month references supplied for this review. The sequence is editorial, not a day-by-day calendar.",
+    menuMetaSeparator: " · "
   }
 });

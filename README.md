@@ -1,74 +1,87 @@
-# 2026 — From Data to Impact
+# 2026: From Data to Impact
 
-An interactive, editorial year-in-review by **Eric Shynnier**, built for the **Handshake Learn Challenge** (deadline: 18 December 2026).
+A review candidate for the **Handshake Learn Challenge** by **Eric Shynnier**.
 
-The experience follows five movements — Research, Innovation, Artificial Intelligence, Quality Assurance and Beyond Work — through a dark graphite, gold-and-cyan editorial interface. It is a standalone static site with no framework, no build-time dependency and no tracking.
+- **Review branch:** `review/2026-retrospective`
+- **Base:** `main` at `500e34c`
+- **Status:** awaiting author approval. This candidate is not published.
+- **Published version 1.0:** https://ericshy-beep.github.io/2026-data-to-impact/
 
-> **Live site:** https://ericshy-beep.github.io/2026-data-to-impact/
-> **Repository:** https://github.com/ericshy-beep/2026-data-to-impact
+The published site remains version 1.0 until the author approves this candidate. The review copy is in this branch and in `REVIEW-NOTES.md`.
 
-Published on 11 December 2026 via GitHub Actions and GitHub Pages.
+## What changed in this review
+
+The retrospective now has a chronological spine of **six moments** and a thematic navigation of **five chapters**. The visual identity, typography, graphite, gold and cyan palette, opening orbit animation, keyboard shortcuts, direct links, reduced-motion support, case walkthrough and Raul illustration are preserved.
+
+The six moments:
+
+1. Evaluating LLMs, from February 2026, with a technical review in November.
+2. Designing Better Information Flows, July 2026.
+3. Building an Evidence Base for Public Safety, throughout 2026, with a seminar in November.
+4. From Records to a Working Prototype, staged development with integration tested in November.
+5. Semantic Disguises and Cognitive Firewalls, research through 2026 with a manuscript revision in December.
+6. Building Frank, Then Building With Him, December 2026.
+
+The five thematic chapters are Research, Innovation, Artificial Intelligence, Quality Assurance and Beyond Work. Beyond Work is the epilogue, with Raul and the guitars.
 
 ## Preview
 
-![Desktop hero: 2026, From Data to Impact](docs/screenshots/desktop-hero.jpg)
+Screenshots of the candidate are in `docs/screenshots/`.
+
+![Desktop hero](docs/screenshots/desktop-hero.jpg)
+
+![Timeline with six moments](docs/screenshots/desktop-timeline.jpg)
+
+![Public Safety moment](docs/screenshots/desktop-moment-public-safety.jpg)
+
+![Digital Case Management walkthrough](docs/screenshots/desktop-prototype-artifact.jpg)
+
+![Beyond Work epilogue](docs/screenshots/desktop-epilogue-gallery.jpg)
 
 ![Mobile hero](docs/screenshots/mobile-hero.jpg)
 
-More views: [timeline](docs/screenshots/desktop-timeline.jpg) · [case-management artifact](docs/screenshots/desktop-prototype.jpg) · [judgment exercise](docs/screenshots/desktop-judgment.jpg) · [thread map](docs/screenshots/desktop-thread-map.jpg) · [beyond work](docs/screenshots/desktop-beyond.jpg) · [mobile menu](docs/screenshots/mobile-menu.jpg).
-
----
-
 ## What is inside
 
-- **Five narrative chapters** rendered from a single content model (`assets/js/content.js`).
-- **Interactive timeline** with live chapter previews and a scroll-linked progress line.
-- **Thread map** that shows how research, systems, AI, verification and personal attention connect.
-- **Illustrative Digital Case Management walkthrough** with accessible tabs and a synthetic record (`DEMO-0000`).
-- **Human-judgment exercise** on AI evaluation, with keyboard-accessible selection and feedback.
-- **Beyond-work gallery**, including an original SVG portrait of Raul, the Rottweiler.
-- **Keyboard command set** (`1–5`, `J/K`, `T`, `M`, `?`) and a shortcut guide.
-- **Data-integrity ledger** on every chapter. Unverified specifics are marked *Pending validation*.
-- **Print stylesheet** for a clean PDF export.
-- **Responsive layout** from 320 px through large desktop, without horizontal scroll.
-- **Reduced-motion support**, visible focus states, skip link, landmarks and 44 px+ touch targets.
-
-No achievements, metrics, dates or institutional details about the author's work have been invented. The labelled judgment exercise contains a fictional citation for teaching purposes; all reported scope comes from the author's brief, and anything more specific is explicitly deferred.
-
----
+- Six full-height moment sections on desktop. They grow with content and collapse to natural reading height on smaller screens.
+- A six-stop interactive timeline with month labels, previews and deep links.
+- Five thematic chapters, with the Beyond Work epilogue and Raul gallery.
+- Digital Case Management walkthrough with synthetic data.
+- Human judgment exercise with the fictional citation disclosed only after a choice.
+- Keyboard navigation: `1` to `6`, `J` and `K`, `T`, `M`, `?` and `Esc`.
+- Reduced-motion support, print styles, focus states, skip link and 44 px plus touch targets.
+- English as the primary version. Portuguese is pending a complete reviewed translation, so no language control is exposed.
 
 ## Stack
 
 | Layer | Choice |
 | --- | --- |
-| Markup | HTML5, semantic landmarks and native `<dialog>` |
-| Styling | Modern CSS (custom properties, grid, `clamp()`, container-free responsive layout) |
-| Behaviour | Vanilla JavaScript (ES2017+), no framework |
-| Fonts | Google Fonts (Instrument Serif, Inter, IBM Plex Mono) with system fallbacks |
-| Build | Node.js scripts only — `build.mjs`, `test.mjs`, `browser-test.mjs`, `serve.mjs` |
-| Hosting | GitHub Pages (static, relative paths) |
+| Markup | HTML5, semantic landmarks, native dialogs |
+| Styling | Modern CSS with custom properties, grid and `clamp()` |
+| Behaviour | Vanilla JavaScript, no framework |
+| Fonts | Instrument Serif, Inter and IBM Plex Mono via Google Fonts, with system fallbacks |
+| Build | Node.js scripts only: `build.mjs`, `test.mjs`, `browser-test.mjs`, `serve.mjs` and `generate-review.mjs` |
+| Hosting target | GitHub Pages, static and relative paths |
 
-Runtime dependencies: **none**. Dev dependencies: **none**.
-
----
+Runtime dependencies: none. Dev dependencies: none.
 
 ## Project structure
 
 ```text
 2026-data-to-impact/
-  index.html                  # Static shell: hero, timeline, chapters container, footer
+  index.html
   assets/
-    css/styles.css            # Design tokens, layout, responsive, print
-    js/content.js             # Chapter narratives, claims, statuses, metadata
-    js/app.js                 # Rendering + interactions
-    img/
-      favicon.svg
-      raul.svg                # Original editorial line illustration
+    css/styles.css
+    js/content.js
+    js/app.js
+    img/favicon.svg
+    img/raul.svg
   scripts/
-    build.mjs                 # Validates, then copies deployable files to dist/
-    test.mjs                  # Static integrity / accessibility / contrast tests
-    browser-test.mjs          # Headless Chrome smoke test + screenshots
-    serve.mjs                 # Zero-dependency local preview server
+    build.mjs
+    test.mjs
+    browser-test.mjs
+    serve.mjs
+    generate-review.mjs
+  docs/screenshots/
   .github/workflows/deploy.yml
   .nojekyll
   .gitignore
@@ -77,54 +90,52 @@ Runtime dependencies: **none**. Dev dependencies: **none**.
   CHANGELOG.md
   TEST-RESULTS.md
   CONTENT-VALIDATION.md
-  docs/screenshots/           # Browser-test evidence
-  dist/                       # Production build (included; rebuilt by CI)
+  REVIEW-NOTES.md
+  dist/
 ```
 
-### Content / presentation separation
+## Content and presentation
 
-All chapter narratives, evidence statements, statuses, quotes, artifact text and metadata live in `window.YEAR_REVIEW` in `assets/js/content.js`. `app.js` renders and wires behaviour; `styles.css` owns presentation. The hero, thesis and section framing copy remain in `index.html` so the page has meaningful no-JavaScript and search-engine content; key metadata is synchronised from the content model at boot. To update the story, edit the content model — not the markup.
+All moment copy, theme copy, artifacts, closing copy and metadata live in `window.YEAR_REVIEW` in `assets/js/content.js`. `app.js` renders and wires behaviour. `styles.css` owns presentation.
 
-Content statuses:
+The content model records `locale: "en"`, `availableLocales: ["en"]` and `pendingLocales: ["pt"]`. All public copy is in the content model so a Portuguese locale can be added without rewriting the interface. The language control is intentionally absent because no complete translation has been reviewed.
 
-- `documented` → “Documented in brief”: the scope is named in the author's brief.
-- `pending` → “Pending validation”: the specific date, metric, artifact, method or outcome is not yet verified.
-
-See `CONTENT-VALIDATION.md` before adding any new claim.
-
----
+The review report in `REVIEW-NOTES.md` contains the public copy for approval, the open date and attribution items, the discretion audit and the approval checklist.
 
 ## Local development
 
-Requirements: **Node.js 18+** (tested on Node 26). No install step.
+Requirements: Node.js 18 plus. No install step.
 
 ```bash
-# from the project root
 node scripts/serve.mjs
 # open http://127.0.0.1:4173
 ```
 
-Or use any static server. The site also opens directly from `index.html`, because the content model is a classic script rather than a fetched JSON file.
+The site also opens directly from `index.html` because the content model is a classic script rather than a fetched JSON file.
 
-### Test
+### Static tests
 
 ```bash
 node scripts/test.mjs
 ```
 
-24 static checks cover content integrity, links, accessibility scaffolding, token contrast, privacy and deployment readiness. Full results are recorded in [TEST-RESULTS.md](TEST-RESULTS.md).
+### Browser tests
 
-### Browser smoke test (optional)
-
-With the preview server running in one terminal:
+With the preview server running:
 
 ```bash
-node scripts/serve.mjs
-# in a second terminal
 node scripts/browser-test.mjs
 ```
 
-This drives headless Chrome over the DevTools Protocol at six viewports, checks keyboard navigation, dialogs, tabs, the judgment exercise, print styles and console errors, and refreshes the screenshots in `docs/screenshots/`. Set `CHROME_PATH` if Chrome is installed elsewhere. The browser test needs Node 22+ (for the global WebSocket client) and Chrome; the static suite and build run on Node 18+.
+The browser suite drives headless Chrome at seven viewports, checks the six moments, five themes, keyboard paths, deep links, the judgment disclosure, print styles, normal and reduced motion, and regenerates screenshots. It requires Node 22 plus for the WebSocket client and Chrome. Set `CHROME_PATH` if Chrome is installed elsewhere.
+
+### Review report
+
+```bash
+node scripts/generate-review.mjs
+```
+
+This regenerates `REVIEW-NOTES.md` from the content model.
 
 ### Build
 
@@ -132,110 +143,52 @@ This drives headless Chrome over the DevTools Protocol at six viewports, checks 
 node scripts/build.mjs
 ```
 
-This validates required files and external-dependency rules, then writes a deployable `dist/` containing only `index.html`, `.nojekyll` and `assets/`. The build is intentionally transparent — no minification or hashing — so the submission can be audited.
+The build writes `dist/` with `index.html`, `.nojekyll` and `assets/`. It does not include review notes or screenshots.
 
-### Optional npm shortcuts
+## Deployment
 
-`npm run preview`, `npm test`, `npm run build` map to the same commands. They are conveniences only; npm is not required.
+The published version 1.0 remains live. This review branch is not deployed and no new public URL has been created.
 
----
+After author approval:
 
-## Deploy to GitHub Pages
+1. Merge the approved branch into `main`.
+2. The GitHub Actions workflow runs the static tests, builds `dist/` and deploys to GitHub Pages.
+3. Confirm the public page opens without a login and replace the version 1.0 URL if the path changes.
+4. Add the final URL to this README and to the submission.
 
-### Option A — GitHub Actions (recommended)
+The workflow is at `.github/workflows/deploy.yml`. Pages must use **GitHub Actions** as its source.
 
-1. Create a repository (for example `2026-data-to-impact`) and push this project to the `main` branch.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main`, or run the **Deploy to GitHub Pages** workflow manually from the Actions tab.
-4. The workflow runs the test suite, builds `dist/`, uploads it and deploys. The public URL appears in the workflow summary and in **Settings → Pages**.
+## Discretion and data integrity
 
-The site uses relative asset paths, so it works at both `https://<user>.github.io/<repo>/` and a custom domain.
+- Dates use the month references supplied for this review. No day-level dates are invented.
+- The external review platform, internal systems and queue names are withheld.
+- CRISP/UFMG appears only in the authorized Public Safety highlight.
+- The Digital Case Management walkthrough is conceptual and uses synthetic data.
+- The judgment exercise is illustrative. Its citation is fictional and is disclosed after a choice.
+- No costs, usage metrics, confidential records or real case data are published.
+- The previous public version and repository history contain the former external platform name in the old QA chapter and evidence ledger. This candidate removes it. `REVIEW-NOTES.md` records the locations without repeating the identifier.
 
-### Option B — Manual / `gh-pages` branch
+## Accessibility
 
-```bash
-node scripts/test.mjs
-node scripts/build.mjs
-# publish the contents of dist/ to the branch/folder configured in Settings → Pages
-```
-
-Do not edit files inside `dist/` by hand. The production build is included for submission completeness; rebuild it with `node scripts/build.mjs` after any source change. The CI workflow always rebuilds `dist/` before deploying.
-
-### Deployment checklist
-
-- [x] Test suite passes (`node scripts/test.mjs`).
-- [x] Build succeeds (`node scripts/build.mjs`).
-- [x] `dist/` contains `index.html`, `.nojekyll`, `assets/`.
-- [x] Pages source is set to GitHub Actions.
-- [x] Public URL added to the top of this README.
-- [x] Automated content audit completed; author sign-off is the remaining step.
-- [x] Automated desktop/mobile checks completed in Chrome; real-device spot-check remains recommended.
-- [ ] Spot-check the live page on a desktop and a real phone.
-
----
-
-## Keyboard controls
-
-| Key | Action |
-| --- | --- |
-| `1` – `5` | Jump to chapter |
-| `J` / `K` | Next / previous chapter |
-| `T` | Back to the timeline |
-| `M` | Open the contents menu |
-| `?` | Open the shortcut guide |
-| `Esc` | Close the open panel (native dialog behaviour) |
-
-Shortcuts are ignored while typing or when a dialog is open. Tabs support arrow keys, `Home` and `End`; the thread map supports arrow keys as well.
-
----
-
-## Accessibility notes
-
-- Semantic landmarks: header, nav, main, sections, articles, footer.
-- One `h1`; chapters use `h2`; artifact and evidence headings use `h3`/`h4`.
-- Skip link to `#main`; visible `:focus-visible` styles on every interactive element.
-- Native `<dialog>` for the menu and shortcut guide, with labelled titles and backdrop close.
-- Timeline buttons expose `aria-pressed` and control the live preview region.
-- Artifact tabs follow the WAI-ARIA tabs pattern with `role`, `aria-selected`, roving `tabindex` and arrow-key support.
-- The judgment exercise uses native radio inputs; feedback is announced via a polite live region.
-- `prefers-reduced-motion` disables reveals, orbit drift and smooth scrolling.
-- Core text token pairs meet WCAG AA contrast (verified by the test suite).
-- Touch targets are at least 44 × 44 px; no horizontal overflow.
-
-Known limitation: the full narrative is rendered by JavaScript. A `<noscript>` block after the timeline lists the five chapters and their scope, but the complete chapters and interactions require JavaScript. This is acceptable for a JavaScript-driven narrative; content remains in a separate, auditable file.
-
----
-
-## Performance & privacy
-
-- One CSS file, two JS files, two SVG files (favicon and Raul) plus inline icon paths. No runtime framework, no polyfills, no icon library, no analytics.
-- Google Fonts is the only external request; system fallbacks are declared. Remove the `<link>` in `index.html` to go fully self-contained.
-- No cookies, `localStorage`, session storage or third-party scripts.
-- The only illustration is an original SVG; its source is in `assets/img/raul.svg`.
-
----
+- One `h1`, semantic landmarks, skip link and visible focus states.
+- Native dialogs for contents and keyboard help.
+- Timeline buttons expose `aria-pressed` and control the live preview.
+- Artifact tabs follow the WAI ARIA tabs pattern.
+- The judgment exercise uses native radio inputs and an announced result.
+- The six moment sections are reachable by direct links and keyboard shortcuts.
+- Print styles and reduced-motion styles are included.
 
 ## Browser support
 
-Modern evergreen browsers: Chrome/Edge 111+, Firefox 113+, Safari 16.4+. The main advanced features are native `<dialog>`, CSS custom properties, `clamp()`, `:focus-visible` and `IntersectionObserver`. Older browsers receive a readable but less animated page. A print stylesheet is included.
-
----
-
-## Data integrity
-
-This project does not fabricate achievements, metrics or dates. The author's brief supplies the five domains and named topics. Specific dates, volumes, findings, deployment status and outcomes are marked **Pending validation** in every evidence ledger and in the timeline note. The case-management interface and judgment exercise are labelled as conceptual/illustrative. No institutional names, confidential records or real case data appear.
-
-If you add content, update the status and note in `content.js` and record the source in `CONTENT-VALIDATION.md`.
-
----
+Modern evergreen browsers. The main advanced features are native `<dialog>`, CSS custom properties, `clamp()`, `:focus-visible` and `IntersectionObserver`.
 
 ## Credits
 
 - **Author:** Eric Shynnier
 - **Challenge:** Handshake Learn Challenge
-- **Design & build:** original implementation, no template
+- **Design and build:** review candidate with Frank as AI collaborator
 - **Artwork:** original SVG illustration and vector system
-- **Typefaces:** Instrument Serif, Inter and IBM Plex Mono via Google Fonts (SIL Open Font License)
-- **Icons:** hand-authored inline SVG paths, no icon library
+- **Typefaces:** Instrument Serif, Inter and IBM Plex Mono via Google Fonts
+- **Icons:** hand-authored inline SVG paths
 
-© 2026 Eric Shynnier. Submitted for the Handshake Learn Challenge. No institutional affiliation is implied.
+© 2026 Eric Shynnier. Submitted to the Handshake Learn Challenge. No institutional affiliation is implied.

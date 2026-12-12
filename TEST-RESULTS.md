@@ -1,8 +1,10 @@
 # Test results
 
-**Project:** 2026 — From Data to Impact
-**Run date:** 11 December 2026
-**Verdict:** Pass — 24/24 static checks and 44/44 browser checks.
+**Project:** 2026: From Data to Impact
+**Branch:** review/2026-retrospective
+**Base:** main at 500e34c
+**Run date:** 12 December 2026
+**Verdict:** static and browser suites pass.
 
 ## Environment
 
@@ -10,21 +12,10 @@
 | --- | --- |
 | OS | Windows (win32) |
 | Node.js | v26.13.1 |
-| Browser | Google Chrome 158.0.8127.109 (headless, DevTools Protocol) |
+| Browser | Google Chrome 158.0.8127.109, headless over DevTools Protocol |
 | Preview server | `node scripts/serve.mjs` on `http://127.0.0.1:4173/` |
-| Git | 2.56.1.windows.2 at `C:\Program Files\Git\cmd` (absolute path works; this process's inherited PATH is stale) |
-| GitHub CLI | Not installed system-wide; the deployment used a temporary repository-scoped SSH deploy key |
-| Public URL | https://ericshy-beep.github.io/2026-data-to-impact/ |
-| Repository | https://github.com/ericshy-beep/2026-data-to-impact |
-| Build | `node scripts/build.mjs` — 7 files, 140.1 KB uncompressed |
-
-### Environment verification — 11 December 2026
-
-- Git 2.56.1.windows.2 is installed at `C:\Program Files\Git\cmd`; `git --version` succeeds via the absolute path.
-- A temporary `git init` → `git add` → `git commit` smoke test succeeded (commit `a57e467`).
-- Global configuration includes user identity, `init.defaultbranch`, `core.longpaths`, `core.autocrlf`, `credential.helper=manager`, `fetch.prune` and `push.autosetupremote`.
-- The machine PATH contains `C:\Program Files\Git\cmd`, but the running OpenCode service started at 18:33:45, before Git's installer created `git.exe` at 18:42:50. Its child shells therefore inherit a PATH without Git. Rebuilding PATH from the machine/user registry values makes `git` resolve.
-- The project is initialized as a local Git repository on `main`, pushed to the public `origin`, and published through GitHub Actions. A temporary repository-scoped SSH deploy key was used for the push; it is removed after the final documentation commit.
+| Git | 2.56.1.windows.2 at `C:\Program Files\Git\cmd` |
+| Publication | Not published from this branch. Version 1.0 remains live. |
 
 ## Static suite
 
@@ -34,78 +25,93 @@ Command:
 node scripts/test.mjs
 ```
 
-Result: **24 passed, 0 failed.**
+Result: **27 passed, 0 failed.**
 
 Covered:
 
-- Content model loads, is frozen, and contains five chapters in the required order.
-- Required metadata (author, challenge, deadline, language, audit date, version).
-- Every chapter has a deck, at least two narrative paragraphs, three focus areas, three evidence items and a quote.
-- Evidence statuses are limited to `documented` / `pending`; evidence claims contain no unverified numbers.
-- No percentages or unsupported achievement language in chapter prose.
-- Illustrative artifacts are explicitly labelled; the case record is synthetic (`DEMO-0000`).
-- Thread nodes and artifact references resolve to real chapters.
-- Raul is present as the featured Beyond Work item; artwork is labelled illustrative.
-- No placeholder/error text.
-- JavaScript parses; HTML has one `h1`, landmarks, skip link, language and viewport metadata.
-- Static IDs are unique; all static anchors and local assets resolve.
-- Dialogs are labelled; all static buttons are typed; artwork has title/description.
-- External resources are limited to Google Fonts.
-- CSS includes `:focus-visible`, reduced-motion, print, `[hidden]`, touch-target and overflow safeguards.
-- Seven dark-theme text/background token pairs meet WCAG AA (≥ 4.5:1).
-- ARIA tab/pressed/live/current semantics and arrow-key handling are present.
-- No trackers, storage, cookies or third-party scripts.
-- Content and presentation are separated.
-- Delivery files and the GitHub Pages workflow exist; workflow deploys `dist/`.
+- Content model loads and is frozen.
+- Metadata uses the review title, author, challenge, deadline, locale and version.
+- Exactly six moments in the editorial order, with titles, months, why statements, contribution paragraphs and results.
+- Month references match the supplied milestones. No day-level dates are invented.
+- Public Safety carries CRISP/UFMG, the socioeducational axis, planning, monitoring, oversight, validation, the structured database and the collective/individual distinction.
+- The former external platform name and generic ministry reference are absent.
+- The judgment intro does not reveal the fictional citation. Correct and incorrect feedback do.
+- The case walkthrough, judgment exercise and Raul artwork are labelled.
+- Five thematic chapters, with Beyond Work as the epilogue.
+- Five thread nodes connect to valid themes.
+- Public copy and versioned documentation contain no editorial em dash or en dash.
+- No placeholder or error text.
+- JavaScript parses.
+- HTML has one h1, landmarks, skip link, language and viewport metadata.
+- Static ids are unique and anchors resolve.
+- Local assets exist and external resources are fonts only.
+- Dialogs are labelled and buttons are typed.
+- CSS includes focus, reduced motion, print, hidden, touch target, scroll and no-overflow safeguards.
+- Six-column timeline and full-height moment rules are present.
+- Seven dark-theme token pairs meet WCAG AA contrast.
+- No trackers, storage or third-party scripts.
+- No language control is exposed without a complete reviewed translation.
+- Content is separated from presentation and legacy evidence badges are removed.
+- Delivery files and the review report exist.
+- GitHub Pages workflow is present and correct.
 
 ## Browser suite
 
-Command (server running):
+Command, with the preview server running:
 
 ```bash
 node scripts/browser-test.mjs
 ```
 
-Result: **44 passed, 0 failed**, with **0 console errors / uncaught exceptions**. The suite is reproducible with the command above and exits non-zero on failure.
+Result: **42 passed, 0 failed**, with zero site console errors.
 
 Covered:
 
-- Content renders: 5 chapters, 5 timeline stops, 5 thread nodes, 5 evidence ledgers.
-- One `h1`, one `main`, no duplicate DOM IDs.
-- Every visible button has an accessible name; the image loads with alt text; ARIA references resolve.
-- Heading levels do not skip; radio inputs are labelled.
-- No horizontal overflow at **1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 320×700**.
-- Desktop navigation hides correctly at ≤ 1120 px.
-- Timeline selection updates the preview and keeps one `aria-pressed` state.
-- Prototype tabs switch panels and keep the active tab in the tab order.
-- Judgment exercise: correct feedback, visual marking, reset, and correct `hidden` display states.
-- Thread map selection updates the detail panel and chapter link.
-- Reduced motion switches scrolling to `auto` and reduces transition/animation duration to ~1e-06s.
-- `3` focuses the third chapter; scroll position updates the active nav link, timeline fill and the top progress rail.
-- `M` opens contents; `Escape` closes it; `?` opens the shortcut guide.
-- Menu links close the dialog and move focus to the destination (landing 96 px below the viewport top).
-- Mobile menu opens; mobile layout has no overflow.
-- Print mode hides navigation, keeps all five chapters and switches to a white background.
-- Direct deep link `?deep-link=1#ai` lands on chapter 03 after fonts and layout settle.
-- Menu, timeline, chapters, cards, evidence and artwork screenshots captured.
+- Six moments, six timeline stops, four thematic chapters and one Beyond epilogue.
+- Five thread nodes and six header links.
+- Legacy evidence badges absent.
+- One h1, one main, no duplicate ids.
+- English document language and no language control.
+- All visible buttons named, images with alt text, ARIA references resolve, heading levels do not skip, radios labelled.
+- Every moment has full-screen visual space on desktop.
+- No horizontal overflow at 1440, 1280, 1024, 900, 768, 390 and 320 px.
+- Opening orbit animation runs with normal motion.
+- Reduced motion sets scroll behavior to auto and reduces transition and orbit duration.
+- Timeline preview updates to the Public Safety moment.
+- Judgment intro withholds the fictional citation; both feedback paths disclose it.
+- Correct and incorrect judgment outcomes, reset and hidden states.
+- Prototype tabs switch panels.
+- Thread map updates the theme detail.
+- Key 3 focuses the Public Safety moment.
+- Scroll position updates the Moments navigation and timeline fill.
+- M opens grouped contents with six moment links.
+- Question mark opens the keyboard guide.
+- Mobile menu and single-column timeline at 390 px.
+- Print mode keeps six moments, four themes and the epilogue.
+- Direct deep link to the Public Safety moment lands correctly.
 
 ## Screenshots
 
 | File | View |
 | --- | --- |
-| `docs/screenshots/desktop-hero.jpg` | 1440 px hero |
-| `docs/screenshots/desktop-timeline.jpg` | Interactive timeline |
-| `docs/screenshots/desktop-research.jpg` | Chapter 01 |
-| `docs/screenshots/desktop-prototype.jpg` | Case-management artifact |
-| `docs/screenshots/desktop-judgment.jpg` | Human-judgment exercise |
-| `docs/screenshots/desktop-beyond.jpg` | Beyond Work / Raul |
-| `docs/screenshots/desktop-thread.jpg` | Through-line heading |
-| `docs/screenshots/desktop-thread-map.jpg` | Thread map |
-| `docs/screenshots/desktop-closing.jpg` | Integrity statement |
-| `docs/screenshots/mobile-hero.jpg` | 390 px hero |
-| `docs/screenshots/mobile-timeline.jpg` | 390 px vertical timeline |
-| `docs/screenshots/mobile-chapter.jpg` | 390 px chapter |
-| `docs/screenshots/mobile-menu.jpg` | 390 px contents sheet |
+| `docs/screenshots/desktop-hero.jpg` | 1440 px opening |
+| `docs/screenshots/desktop-hero-reduced.jpg` | Opening with reduced motion |
+| `docs/screenshots/desktop-timeline.jpg` | Six-moment timeline |
+| `docs/screenshots/desktop-moment-llms.jpg` | Moment 01 |
+| `docs/screenshots/desktop-moment-public-safety.jpg` | Moment 03 |
+| `docs/screenshots/desktop-public-safety-feature.jpg` | CRISP/UFMG highlight |
+| `docs/screenshots/desktop-moment-prototype.jpg` | Moment 04 |
+| `docs/screenshots/desktop-prototype-artifact.jpg` | Digital Case Management walkthrough |
+| `docs/screenshots/desktop-moment-frank.jpg` | Moment 06 |
+| `docs/screenshots/desktop-frank-feature.jpg` | Frank build artifact |
+| `docs/screenshots/desktop-themes.jpg` | Thematic chapters |
+| `docs/screenshots/desktop-epilogue.jpg` | Beyond Work epilogue |
+| `docs/screenshots/desktop-epilogue-gallery.jpg` | Raul and off-clock gallery |
+| `docs/screenshots/desktop-closing.jpg` | Review note |
+| `docs/screenshots/mobile-hero.jpg` | 390 px opening |
+| `docs/screenshots/mobile-timeline.jpg` | 390 px timeline |
+| `docs/screenshots/mobile-moment.jpg` | 390 px Public Safety moment |
+| `docs/screenshots/mobile-menu.jpg` | 390 px grouped contents |
 
 ## Production build
 
@@ -113,35 +119,14 @@ Covered:
 node scripts/build.mjs
 ```
 
-Output:
-
-```text
-dist/
-  .nojekyll
-  index.html
-  assets/
-    css/styles.css
-    img/favicon.svg
-    img/raul.svg
-    js/app.js
-    js/content.js
-```
-
-All asset paths are relative, so the build works at a repository subpath or a custom domain.
-
-## Deployment verification
-
-- Repository: `https://github.com/ericshy-beep/2026-data-to-impact` (public).
-- Pages source: **GitHub Actions**.
-- Workflow runs completed successfully (build and deploy jobs); the live site is served over HTTPS.
-- Live site: `https://ericshy-beep.github.io/2026-data-to-impact/` (HTTP 200).
-- Live smoke check: correct title, content model ready, five chapters rendered, no horizontal overflow on desktop, and no site console errors (only browser-extension policy messages).
-- Push used a temporary repository-scoped SSH deploy key with write access. The key and its local private key are removed after the final documentation commit.
+The build produces `dist/` with `index.html`, `.nojekyll` and `assets/`. Review notes and screenshots are not included in `dist/`.
 
 ## Known limitations
 
-- The full narrative is rendered by JavaScript. A `<noscript>` block lists the five chapters and their scope; the complete chapters and interactions require JavaScript.
-- Automated browser checks were run in Chrome only. Firefox and Safari were not available for automated testing; the implementation uses widely supported APIs with fallbacks.
-- Google Fonts is an external request. If it is blocked, the system fallbacks (Georgia / system sans / monospace) remain readable.
-- The Raul illustration is a stylised line portrait, labelled as illustrative, not a photograph.
-- Specific dates, volumes, findings and outcomes remain marked **pending validation** by design; see `CONTENT-VALIDATION.md`.
+- The candidate is not published. Version 1.0 remains live at https://ericshy-beep.github.io/2026-data-to-impact/ until the author approves.
+- The Portuguese translation is not complete or reviewed. The language control is intentionally hidden.
+- The full narrative requires JavaScript. The noscript block lists the six moments and five themes.
+- Automated browser checks were run in Chrome only.
+- Google Fonts is an external request. System fallbacks remain readable.
+- The Raul illustration is a stylised line portrait, not a photograph.
+- Open items requiring author confirmation are listed in `REVIEW-NOTES.md`.

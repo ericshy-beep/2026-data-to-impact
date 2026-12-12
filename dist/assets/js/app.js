@@ -1,7 +1,7 @@
 /* ==========================================================================
-   2026 — From Data to Impact
-   Application logic. Renders content.js into the page, then wires the
-   timeline, chapter artifacts, thread map, dialogs and keyboard controls.
+   2026: From Data to Impact
+   Review application logic. Renders six moments and five thematic chapters,
+   then wires the timeline, artifacts, thread map, dialogs and keyboard.
    No dependencies. No tracking.
    ========================================================================== */
 
@@ -9,16 +9,19 @@
   "use strict";
 
   var DATA = window.YEAR_REVIEW;
-  if (!DATA || !DATA.chapters) return;
+  if (!DATA || !DATA.moments || !DATA.themes) return;
 
   var doc = document;
   var $ = function (selector, root) { return (root || doc).querySelector(selector); };
   var $$ = function (selector, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(selector)); };
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var narrowQuery = window.matchMedia("(max-width: 720px)");
-  var chapters = DATA.chapters;
-  var chapterIds = chapters.map(function (chapter) { return chapter.id; });
-  var activeChapterId = "";
+  var narrowQuery = window.matchMedia("(max-width: 900px)");
+  var moments = DATA.moments;
+  var themes = DATA.themes;
+  var momentIds = moments.map(function (moment) { return moment.id; });
+  var themeIds = themes.map(function (theme) { return theme.id; });
+  var sectionIds = ["top", "year"].concat(momentIds, themeIds, ["thread", "notes", "beyond"]);
+  var activeSectionId = "";
   var previewTimer = 0;
 
   /* --------------------------------------------------------------------
@@ -35,11 +38,6 @@
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
-  }
-
-  function statusMarkup(status) {
-    var label = DATA.meta.statusLabels[status] || status;
-    return '<span class="status status--' + escapeHtml(status) + '">' + escapeHtml(label) + "</span>";
   }
 
   function icon(name) {
@@ -85,10 +83,44 @@
     );
   }
 
-  function externalArrow() {
+  function arrow() {
     return '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
       '<path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.4" ' +
       'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+
+  function themeName(id) {
+    var theme = themes.filter(function (item) { return item.id === id; })[0];
+    return theme ? theme.kicker : id;
+  }
+
+  function momentTitle(id) {
+    var moment = moments.filter(function (item) { return item.id === id; })[0];
+    return moment ? moment.title : id;
+  }
+
+  function relatedThemesMarkup(links) {
+    if (!links || !links.length) return "";
+    return (
+      '<div class="moment__related">' +
+        '<span class="moment__related-label">' + escapeHtml(DATA.ui.relatedThemeLabel) + "</span>" +
+        links.map(function (link) {
+          return '<a class="tag tag--link" href="#' + escapeHtml(link.id) + '">' + escapeHtml(link.label) + "</a>";
+        }).join("") +
+      "</div>"
+    );
+  }
+
+  function relatedMomentsMarkup(ids) {
+    if (!ids || !ids.length) return "";
+    return (
+      '<div class="theme__related">' +
+        '<span class="theme__related-label">' + escapeHtml(DATA.ui.relatedMomentsLabel) + "</span>" +
+        ids.map(function (id) {
+          return '<a class="tag tag--link" href="#' + escapeHtml(id) + '">' + escapeHtml(momentTitle(id)) + "</a>";
+        }).join("") +
+      "</div>"
+    );
   }
 
   /* --------------------------------------------------------------------
@@ -98,14 +130,14 @@
     var track = $("#timeline-track");
     if (!track) return;
 
-    track.innerHTML = chapters.map(function (chapter, index) {
+    track.innerHTML = moments.map(function (moment, index) {
       return (
         '<li class="timeline__step">' +
           '<button class="timeline__node" type="button" data-timeline-index="' + index + '" ' +
             'aria-pressed="' + (index === 0 ? "true" : "false") + '" aria-controls="timeline-preview">' +
-            '<span class="timeline__num">Chapter ' + escapeHtml(chapter.number) + "</span>" +
-            '<span class="timeline__name">' + escapeHtml(chapter.kicker) + "</span>" +
-            '<span class="timeline__status">Scope documented</span>' +
+            '<span class="timeline__num">Moment ' + escapeHtml(moment.number) + "</span>" +
+            '<span class="timeline__name">' + escapeHtml(moment.shortLabel) + "</span>" +
+            '<span class="timeline__status">' + escapeHtml(moment.monthShort) + "</span>" +
           "</button>" +
         "</li>"
       );
@@ -115,6 +147,12 @@
       var button = event.target.closest("[data-timeline-index]");
       if (!button) return;
       setPreview(Number(button.getAttribute("data-timeline-index")));
+      if (narrowQuery.matches) {
+        window.setTimeout(function () {
+          var preview = $("#timeline-preview");
+          if (preview) goToElement(preview);
+        }, 160);
+      }
     });
     track.addEventListener("focusin", function (event) {
       var button = event.target.closest("[data-timeline-index]");
@@ -124,8 +162,8 @@
   }
 
   function setPreview(index) {
-    var chapter = chapters[index];
-    if (!chapter) return;
+    var moment = moments[index];
+    if (!moment) return;
     var preview = $("#timeline-preview");
     if (!preview) return;
 
@@ -140,18 +178,18 @@
       var tags = $("#preview-tags");
       var link = $("#preview-link");
 
-      if (idx) idx.textContent = chapter.number;
-      if (kicker) kicker.textContent = chapter.kicker;
-      if (title) title.textContent = chapter.title;
-      if (deck) deck.textContent = chapter.deck;
+      if (idx) idx.textContent = moment.number;
+      if (kicker) kicker.textContent = moment.period;
+      if (title) title.textContent = moment.title;
+      if (deck) deck.textContent = moment.why;
       if (tags) {
-        tags.innerHTML = chapter.keywords.map(function (keyword) {
+        tags.innerHTML = moment.keywords.map(function (keyword) {
           return '<li class="tag">' + escapeHtml(keyword) + "</li>";
         }).join("");
       }
       if (link) {
-        link.setAttribute("href", "#" + chapter.id);
-        link.setAttribute("aria-label", "Read chapter " + chapter.number + ": " + chapter.title);
+        link.setAttribute("href", "#" + moment.id);
+        link.setAttribute("aria-label", DATA.ui.openMomentLabel + " " + moment.number + ": " + moment.title);
       }
 
       $$("[data-timeline-index]").forEach(function (button) {
@@ -163,84 +201,198 @@
   }
 
   /* --------------------------------------------------------------------
-     Chapters
+     Moments
      -------------------------------------------------------------------- */
-  function renderChapters() {
-    var container = $("#chapters");
+  function renderMoments() {
+    var container = $("#moments");
     if (!container) return;
-    container.innerHTML = chapters.map(renderChapter).join("");
+    container.innerHTML = moments.map(renderMoment).join("");
   }
 
-  function renderChapter(chapter, index) {
-    var focus = chapter.focus.map(function (item, itemIndex) {
-      return (
-        '<li class="focus-card">' +
-          '<span class="focus-card__index" aria-hidden="true">0' + (itemIndex + 1) + "</span>" +
-          '<span class="focus-card__icon">' + icon(item.icon) + "</span>" +
-          "<h3>" + escapeHtml(item.title) + "</h3>" +
-          "<p>" + escapeHtml(item.text) + "</p>" +
-        "</li>"
-      );
+  function renderMoment(moment) {
+    var paragraphs = moment.contribution.map(function (paragraph) {
+      return "<p>" + escapeHtml(paragraph) + "</p>";
     }).join("");
 
-    var evidence = chapter.evidence.map(function (item) {
-      return (
-        '<li class="evidence__item">' +
-          '<div class="evidence__claim"><span class="evidence__mark" aria-hidden="true"></span>' +
-            "<span>" + escapeHtml(item.claim) + "</span></div>" +
-          '<div class="evidence__meta">' + statusMarkup(item.status) +
-            '<p class="evidence__note">' + escapeHtml(item.note) + "</p></div>" +
-        "</li>"
-      );
-    }).join("");
+    var feature = moment.feature ? (
+      '<section class="moment__feature" aria-label="' + escapeHtml(moment.feature.title) + '">' +
+        '<div class="moment__feature-head">' +
+          '<p class="eyebrow">' + escapeHtml(moment.feature.eyebrow) + "</p>" +
+          '<h3>' + escapeHtml(moment.feature.title) + "</h3>" +
+        "</div>" +
+        '<dl class="moment__feature-list">' +
+          moment.feature.items.map(function (item) {
+            return (
+              '<div class="moment__feature-row">' +
+                '<dt>' + escapeHtml(item.label) + "</dt>" +
+                '<dd>' + escapeHtml(item.text) + "</dd>" +
+              "</div>"
+            );
+          }).join("") +
+        "</dl>" +
+        (moment.feature.note ? '<p class="moment__feature-note">' + escapeHtml(moment.feature.note) + "</p>" : "") +
+      "</section>"
+    ) : "";
 
-    var artifact = chapter.artifact ? renderArtifact(chapter.artifact) : "";
+    var artifact = moment.artifact ? renderArtifact(moment.artifact) : "";
 
     return (
-      '<article class="chapter" id="' + chapter.id + '" data-accent="' + chapter.accent + '" ' +
-        'aria-labelledby="' + chapter.id + '-title" tabindex="-1">' +
+      '<article class="chapter moment" id="' + escapeHtml(moment.id) + '" data-accent="' + escapeHtml(moment.accent) + '" ' +
+        'aria-labelledby="' + escapeHtml(moment.id) + '-title" tabindex="-1">' +
         '<div class="chapter__inner">' +
           '<aside class="chapter__aside" aria-hidden="true">' +
-            '<span class="chapter__number">' + escapeHtml(chapter.number) + "</span>" +
-            '<span class="chapter__aside-kicker">' + escapeHtml(chapter.kicker) + "</span>" +
+            '<span class="chapter__number">' + escapeHtml(moment.number) + "</span>" +
+            '<span class="chapter__aside-kicker">' + escapeHtml(moment.kicker) + "</span>" +
             '<span class="chapter__aside-line"></span>' +
-            '<span class="chapter__aside-count">' + escapeHtml(chapter.number) + " / " +
-              String(chapters.length).padStart(2, "0") + "</span>" +
+            '<span class="chapter__aside-count">' + escapeHtml(moment.number) + " / " +
+              String(moments.length).padStart(2, "0") + "</span>" +
           "</aside>" +
           '<div class="chapter__body">' +
             '<header class="chapter__header">' +
               '<p class="eyebrow chapter__kicker"><span class="eyebrow__rule" aria-hidden="true"></span>' +
-                "Chapter " + escapeHtml(chapter.number) + " · " + escapeHtml(chapter.kicker) + "</p>" +
-              '<h2 class="chapter__title" id="' + chapter.id + '-title">' + escapeHtml(chapter.title) + "</h2>" +
-              '<p class="chapter__deck">' + escapeHtml(chapter.deck) + "</p>" +
-              '<ul class="tag-list chapter__keywords" aria-label="Chapter themes">' +
-                chapter.keywords.map(function (keyword) {
-                  return '<li class="tag">' + escapeHtml(keyword) + "</li>";
-                }).join("") +
-              "</ul>" +
+                escapeHtml(DATA.ui.momentLabel) + " " + escapeHtml(moment.number) + " · " + escapeHtml(moment.kicker) + "</p>" +
+              '<h2 class="chapter__title" id="' + escapeHtml(moment.id) + '-title">' + escapeHtml(moment.title) + "</h2>" +
+              '<p class="moment__period">' + escapeHtml(moment.period) + "</p>" +
+              '<p class="moment__why"><span class="moment__why-label">' + escapeHtml(DATA.ui.whyLabel) + "</span>" +
+                escapeHtml(moment.why) + "</p>" +
             "</header>" +
-            '<div class="chapter__prose">' +
-              chapter.narrative.map(function (paragraph) { return "<p>" + escapeHtml(paragraph) + "</p>"; }).join("") +
+            '<div class="moment__copy">' + paragraphs + "</div>" +
+            '<div class="moment__result-box">' +
+              '<p class="eyebrow">' + escapeHtml(DATA.ui.resultLabel) + "</p>" +
+              '<p class="moment__result">' + escapeHtml(moment.result) + "</p>" +
             "</div>" +
-            '<ul class="focus-grid" aria-label="Focus areas">' + focus + "</ul>" +
-            '<blockquote class="pull-quote">' +
-              "<p>“" + escapeHtml(chapter.quote.text) + "”</p>" +
-              "<footer>— " + escapeHtml(chapter.quote.context) + "</footer>" +
-            "</blockquote>" +
+            feature +
             artifact +
-            '<section class="evidence" aria-labelledby="' + chapter.id + '-evidence">' +
-              '<div class="evidence__head">' +
-                '<h3 class="evidence__title" id="' + chapter.id + '-evidence">Evidence ledger</h3>' +
-                '<p class="evidence__legend">Scope from author brief · specifics pending validation</p>' +
-              "</div>" +
-              "<ul>" + evidence + "</ul>" +
-            "</section>" +
+            relatedThemesMarkup(moment.themeLinks) +
           "</div>" +
         "</div>" +
       "</article>"
     );
   }
 
+  /* --------------------------------------------------------------------
+     Thematic chapters
+     -------------------------------------------------------------------- */
+  function renderThemes() {
+    var container = $("#themes-list");
+    if (!container) return;
+    container.innerHTML = themes
+      .filter(function (theme) { return !theme.epilogue; })
+      .map(renderTheme)
+      .join("");
+  }
+
+  function renderTheme(theme) {
+    var focus = theme.focus && theme.focus.length ? (
+      '<ul class="focus-grid" aria-label="Focus areas">' +
+        theme.focus.map(function (item, itemIndex) {
+          return (
+            '<li class="focus-card">' +
+              '<span class="focus-card__index" aria-hidden="true">0' + (itemIndex + 1) + "</span>" +
+              '<span class="focus-card__icon">' + icon(item.icon) + "</span>" +
+              "<h3>" + escapeHtml(item.title) + "</h3>" +
+              "<p>" + escapeHtml(item.text) + "</p>" +
+            "</li>"
+          );
+        }).join("") +
+      "</ul>"
+    ) : "";
+
+    var themeIndex = themes.indexOf(theme) + 1;
+
+    return (
+      '<article class="chapter theme" id="' + escapeHtml(theme.id) + '" data-accent="' + escapeHtml(theme.accent) + '" ' +
+        'aria-labelledby="' + escapeHtml(theme.id) + '-title" tabindex="-1">' +
+        '<div class="chapter__inner">' +
+          '<aside class="chapter__aside" aria-hidden="true">' +
+            '<span class="chapter__number">' + escapeHtml(theme.number) + "</span>" +
+            '<span class="chapter__aside-kicker">' + escapeHtml(theme.kicker) + "</span>" +
+            '<span class="chapter__aside-line"></span>' +
+            '<span class="chapter__aside-count">' + escapeHtml(theme.number) + " / " +
+              String(themes.length).padStart(2, "0") + "</span>" +
+          "</aside>" +
+          '<div class="chapter__body">' +
+            '<header class="chapter__header">' +
+              '<p class="eyebrow chapter__kicker"><span class="eyebrow__rule" aria-hidden="true"></span>' +
+                escapeHtml(DATA.ui.themeLabel) + " " + escapeHtml(theme.number) + " · " + escapeHtml(theme.kicker) + "</p>" +
+              '<h2 class="chapter__title" id="' + escapeHtml(theme.id) + '-title">' + escapeHtml(theme.title) + "</h2>" +
+              '<p class="chapter__deck">' + escapeHtml(theme.deck) + "</p>" +
+              '<ul class="tag-list chapter__keywords" aria-label="Theme keywords">' +
+                theme.keywords.map(function (keyword) {
+                  return '<li class="tag">' + escapeHtml(keyword) + "</li>";
+                }).join("") +
+              "</ul>" +
+            "</header>" +
+            '<div class="chapter__prose">' +
+              theme.narrative.map(function (paragraph) { return "<p>" + escapeHtml(paragraph) + "</p>"; }).join("") +
+            "</div>" +
+            focus +
+            (theme.quote ? (
+              '<blockquote class="pull-quote">' +
+                "<p>“" + escapeHtml(theme.quote.text) + "”</p>" +
+                "<footer>" + escapeHtml(theme.quote.context) + "</footer>" +
+              "</blockquote>"
+            ) : "") +
+            relatedMomentsMarkup(theme.relatedMoments) +
+            '<span class="visually-hidden">Theme ' + themeIndex + " of " + themes.length + "</span>" +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderEpilogue() {
+    var container = $("#epilogue");
+    if (!container) return;
+    var theme = themes.filter(function (item) { return item.epilogue; })[0];
+    if (!theme) return;
+
+    container.innerHTML = (
+      '<article class="chapter epilogue" id="' + escapeHtml(theme.id) + '" data-accent="' + escapeHtml(theme.accent) + '" ' +
+        'aria-labelledby="' + escapeHtml(theme.id) + '-title" tabindex="-1">' +
+        '<div class="chapter__inner">' +
+          '<aside class="chapter__aside" aria-hidden="true">' +
+            '<span class="chapter__number">' + escapeHtml(theme.number) + "</span>" +
+            '<span class="chapter__aside-kicker">' + escapeHtml(theme.kicker) + "</span>" +
+            '<span class="chapter__aside-line"></span>' +
+            '<span class="chapter__aside-count">' + escapeHtml(theme.number) + " / " +
+              String(themes.length).padStart(2, "0") + "</span>" +
+          "</aside>" +
+          '<div class="chapter__body">' +
+            '<header class="chapter__header">' +
+              '<p class="eyebrow chapter__kicker"><span class="eyebrow__rule" aria-hidden="true"></span>' +
+                "Epilogue · " + escapeHtml(theme.kicker) + "</p>" +
+              '<h2 class="chapter__title" id="' + escapeHtml(theme.id) + '-title">' + escapeHtml(theme.title) + "</h2>" +
+              '<p class="chapter__deck">' + escapeHtml(theme.deck) + "</p>" +
+              '<ul class="tag-list chapter__keywords" aria-label="Epilogue keywords">' +
+                theme.keywords.map(function (keyword) {
+                  return '<li class="tag">' + escapeHtml(keyword) + "</li>";
+                }).join("") +
+              "</ul>" +
+            "</header>" +
+            '<div class="chapter__prose">' +
+              theme.narrative.map(function (paragraph) { return "<p>" + escapeHtml(paragraph) + "</p>"; }).join("") +
+            "</div>" +
+            (theme.quote ? (
+              '<blockquote class="pull-quote">' +
+                "<p>“" + escapeHtml(theme.quote.text) + "”</p>" +
+                "<footer>" + escapeHtml(theme.quote.context) + "</footer>" +
+              "</blockquote>"
+            ) : "") +
+            renderArtifact("beyond-gallery") +
+            '<div class="epilogue__thanks">' +
+              '<p class="eyebrow">Thank you</p>' +
+              '<p class="epilogue__thanks-text">' + escapeHtml(DATA.closing.thanks) + "</p>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  /* --------------------------------------------------------------------
+     Artifacts
+     -------------------------------------------------------------------- */
   function renderArtifact(type) {
     if (type === "case-prototype") return renderCasePrototype();
     if (type === "judgment-check") return renderJudgment();
@@ -252,9 +404,9 @@
     var artifact = DATA.artifacts.casePrototype;
     var tabs = artifact.tabs.map(function (tab, index) {
       return (
-        '<button class="tab" type="button" role="tab" id="proto-tab-' + tab.id + '" ' +
+        '<button class="tab" type="button" role="tab" id="proto-tab-' + escapeHtml(tab.id) + '" ' +
           'aria-selected="' + (index === 0 ? "true" : "false") + '" ' +
-          'aria-controls="proto-panel-' + tab.id + '" tabindex="' + (index === 0 ? "0" : "-1") + '">' +
+          'aria-controls="proto-panel-' + escapeHtml(tab.id) + '" tabindex="' + (index === 0 ? "0" : "-1") + '">' +
           escapeHtml(tab.label) +
         "</button>"
       );
@@ -273,8 +425,8 @@
       }).join("");
 
       return (
-        '<div class="tabpanel" role="tabpanel" id="proto-panel-' + tab.id + '" ' +
-          'aria-labelledby="proto-tab-' + tab.id + '" tabindex="0"' + (index === 0 ? "" : " hidden") + ">" +
+        '<div class="tabpanel" role="tabpanel" id="proto-panel-' + escapeHtml(tab.id) + '" ' +
+          'aria-labelledby="proto-tab-' + escapeHtml(tab.id) + '" tabindex="0"' + (index === 0 ? "" : " hidden") + ">" +
           '<p class="tabpanel__step">' + escapeHtml(tab.step) + "</p>" +
           '<h4 class="tabpanel__heading">' + escapeHtml(tab.heading) + "</h4>" +
           '<div class="record">' + rows + "</div>" +
@@ -301,8 +453,8 @@
     var exercise = DATA.artifacts.judgment;
     var options = exercise.options.map(function (option) {
       return (
-        '<label class="option" data-judgment-option="' + option.id + '">' +
-          '<input type="radio" name="judgment-option" value="' + option.id + '">' +
+        '<label class="option" data-judgment-option="' + escapeHtml(option.id) + '">' +
+          '<input type="radio" name="judgment-option" value="' + escapeHtml(option.id) + '">' +
           '<span class="option__body">' +
             '<span class="option__label">' + escapeHtml(option.label) +
               '<span class="option__letter" aria-hidden="true">' + option.id.toUpperCase() + "</span></span>" +
@@ -381,13 +533,10 @@
   }
 
   /* --------------------------------------------------------------------
-     Chapter interactions (tabs + judgment exercise)
+     Artifact interactions (tabs and judgment exercise)
      -------------------------------------------------------------------- */
-  function setupChapterInteractions() {
-    var container = $("#chapters");
-    if (!container) return;
-
-    container.addEventListener("click", function (event) {
+  function setupArtifactInteractions() {
+    doc.addEventListener("click", function (event) {
       var tab = event.target.closest("[role='tab']");
       if (tab) { activateTab(tab); return; }
 
@@ -400,7 +549,7 @@
       }
     });
 
-    container.addEventListener("keydown", function (event) {
+    doc.addEventListener("keydown", function (event) {
       var tab = event.target.closest("[role='tab']");
       if (!tab) return;
       var list = tab.closest("[role='tablist']");
@@ -421,7 +570,7 @@
       }
     });
 
-    container.addEventListener("change", function (event) {
+    doc.addEventListener("change", function (event) {
       if (!event.target.matches("input[name='judgment-option']")) return;
       resetJudgmentFeedback();
     });
@@ -573,12 +722,12 @@
     if (text) text.textContent = node.detail;
     if (link) {
       link.setAttribute("href", "#" + node.chapter);
-      link.setAttribute("aria-label", "Go to the " + node.label + " chapter");
+      link.setAttribute("aria-label", DATA.ui.readThemeLabel + ": " + node.label);
     }
   }
 
   /* --------------------------------------------------------------------
-     Metadata, closing, menu, shortcuts
+     Metadata, review note, menu, shortcuts
      -------------------------------------------------------------------- */
   function renderMeta() {
     var setText = function (selector, value) {
@@ -631,7 +780,7 @@
       }).join("");
     }
     if (stamp) {
-      stamp.textContent = "Automated content audit: " + DATA.meta.contentAudit + " · " + DATA.ui.versionPrefix + " " + DATA.meta.version;
+      stamp.textContent = "Content review: " + DATA.meta.contentAudit + " · " + DATA.ui.versionPrefix + " " + DATA.meta.version;
     }
     if (about) about.textContent = closing.about;
     if (version) version.textContent = DATA.meta.version;
@@ -640,29 +789,47 @@
   function renderMenu() {
     var list = $("#menu-list");
     if (!list) return;
+    var labels = DATA.ui.menuGroups;
 
-    var items = [
-      { id: "top", number: "00", name: "Opening", deck: "The hero and the thesis" },
-      { id: "year", number: "—", name: "Timeline", deck: "The year in five movements" }
-    ].concat(chapters.map(function (chapter) {
-      return { id: chapter.id, number: chapter.number, name: chapter.kicker, deck: chapter.title };
-    })).concat([
-      { id: "thread", number: "—", name: "The through-line", deck: "How the five movements connect" },
-      { id: "notes", number: "—", name: "Integrity & about", deck: "Sources, limits and project notes" }
-    ]);
+    var opening = [
+      { id: "top", number: "00", name: "Opening note", deck: "The hero and the thesis" },
+      { id: "year", number: "•", name: "Timeline", deck: "The year in six moments" }
+    ];
+    var momentItems = moments.map(function (moment) {
+      return { id: moment.id, number: moment.number, name: moment.shortLabel, deck: moment.period };
+    });
+    var themeItems = themes.map(function (theme) {
+      return { id: theme.id, number: theme.number, name: theme.kicker, deck: theme.epilogue ? "Epilogue: " + theme.title : theme.title };
+    });
+    var reviewItems = [
+      { id: "thread", number: "•", name: "The through-line", deck: "How the themes connect" },
+      { id: "notes", number: "•", name: "Review note", deck: "Scope, discretion and project notes" }
+    ];
 
-    list.innerHTML = items.map(function (item) {
+    function group(label, items) {
       return (
-        '<a href="#' + escapeHtml(item.id) + '">' +
-          '<span class="menu-list__num">' + escapeHtml(item.number) + "</span>" +
-          '<span><span class="menu-list__name">' + escapeHtml(item.name) + "</span>" +
-            '<span class="menu-list__deck">' + escapeHtml(item.deck) + "</span></span>" +
-        "</a>"
+        '<div class="menu-group">' +
+          '<p class="menu-group__label">' + escapeHtml(label) + "</p>" +
+          items.map(function (item) {
+            return (
+              '<a href="#' + escapeHtml(item.id) + '">' +
+                '<span class="menu-list__num">' + escapeHtml(item.number) + "</span>" +
+                '<span><span class="menu-list__name">' + escapeHtml(item.name) + "</span>" +
+                  '<span class="menu-list__deck">' + escapeHtml(item.deck) + "</span></span>" +
+              "</a>"
+            );
+          }).join("") +
+        "</div>"
       );
-    }).join("");
+    }
+
+    list.innerHTML = group(labels.opening, opening) +
+      group(labels.moments, momentItems) +
+      group(labels.themes, themeItems) +
+      group(labels.review, reviewItems);
 
     var meta = $("#menu-meta");
-    if (meta) meta.textContent = DATA.meta.year + " — " + DATA.meta.shortTitle + " · " + DATA.meta.author;
+    if (meta) meta.textContent = DATA.meta.year + ": " + DATA.meta.shortTitle + " · " + DATA.meta.author;
 
     var menuDialog = $("#menu-dialog");
     if (menuDialog) {
@@ -701,7 +868,7 @@
     var shortcutsDialog = $("#shortcuts-dialog");
     var menuTrigger = $("[data-open-menu]");
 
-    function openMenu(trigger) {
+    function openMenu() {
       if (!menuDialog) return;
       menuDialog.showModal();
       if (menuTrigger) menuTrigger.setAttribute("aria-expanded", "true");
@@ -720,7 +887,7 @@
     doc.addEventListener("click", function (event) {
       if (event.target.closest("[data-open-menu]")) {
         event.preventDefault();
-        openMenu(event.target.closest("[data-open-menu]"));
+        openMenu();
       }
       if (event.target.closest("[data-open-shortcuts]")) {
         event.preventDefault();
@@ -750,7 +917,7 @@
   }
 
   /* --------------------------------------------------------------------
-     Scroll, progress, active chapter
+     Scroll, progress, active navigation
      -------------------------------------------------------------------- */
   function setupScroll() {
     var header = $("#site-header");
@@ -760,12 +927,21 @@
     var sections = [
       { el: $("#top"), id: "top" },
       { el: $("#year"), id: "year" }
-    ].concat(chapters.map(function (chapter) {
-      return { el: $("#" + chapter.id), id: chapter.id };
+    ].concat(moments.map(function (moment) {
+      return { el: $("#" + moment.id), id: moment.id };
+    })).concat(themes.map(function (theme) {
+      return { el: $("#" + theme.id), id: theme.id };
     })).concat([
       { el: $("#thread"), id: "thread" },
-      { el: $("#notes"), id: "notes" }
+      { el: $("#notes"), id: "notes" },
+      { el: $("#epilogue"), id: "epilogue" }
     ]).filter(function (item) { return item.el; });
+
+    function navIdFor(current) {
+      if (momentIds.indexOf(current) !== -1 || current === "year") return "moments";
+      if (current === "epilogue") return "beyond";
+      return current;
+    }
 
     function update() {
       ticking = false;
@@ -783,21 +959,22 @@
         if (top <= probe) current = section.id;
       });
 
-      if (current !== activeChapterId) {
-        activeChapterId = current;
+      if (current !== activeSectionId) {
+        activeSectionId = current;
+        var navId = navIdFor(current);
         $$("[data-nav]").forEach(function (link) {
-          var match = link.getAttribute("data-nav") === current;
+          var match = link.getAttribute("data-nav") === navId;
           if (match) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
         });
       }
 
       if (timelineFill) {
-        var firstChapter = $("#" + chapters[0].id);
-        var lastChapter = $("#" + chapters[chapters.length - 1].id);
-        if (firstChapter && lastChapter) {
-          var start = firstChapter.getBoundingClientRect().top + scrollY - window.innerHeight * 0.7;
-          var end = lastChapter.getBoundingClientRect().bottom + scrollY - window.innerHeight * 0.35;
+        var firstMoment = $("#" + moments[0].id);
+        var lastMoment = $("#" + moments[moments.length - 1].id);
+        if (firstMoment && lastMoment) {
+          var start = firstMoment.getBoundingClientRect().top + scrollY - window.innerHeight * 0.7;
+          var end = lastMoment.getBoundingClientRect().bottom + scrollY - window.innerHeight * 0.35;
           var lineProgress = end > start ? clamp((probe - start) / (end - start), 0, 1) : 0;
           timelineFill.style.setProperty("--fill", (lineProgress * 100).toFixed(2) + "%");
         }
@@ -820,7 +997,7 @@
   }
 
   function setupReveal() {
-    var items = $$(".reveal, .chapter");
+    var items = $$(".reveal, .moment, .theme, .epilogue");
     if (!("IntersectionObserver" in window) || motionQuery.matches) {
       items.forEach(function (item) { item.classList.add("is-visible"); });
       return;
@@ -885,26 +1062,24 @@
 
       if (lower === "j" || lower === "k") {
         event.preventDefault();
-        var currentIndex = chapterIds.indexOf(activeChapterId);
+        var currentIndex = momentIds.indexOf(activeSectionId);
         if (currentIndex === -1) currentIndex = lower === "j" ? -1 : 0;
-        var nextIndex = clamp(currentIndex + (lower === "j" ? 1 : -1), 0, chapters.length - 1);
-        goToChapter(nextIndex);
+        var nextIndex = clamp(currentIndex + (lower === "j" ? 1 : -1), 0, moments.length - 1);
+        goToMoment(nextIndex);
         return;
       }
 
-      if (/^[1-5]$/.test(key)) {
+      if (/^[1-6]$/.test(key)) {
         event.preventDefault();
-        goToChapter(Number(key) - 1);
+        goToMoment(Number(key) - 1);
       }
     });
   }
 
-  function goToChapter(index) {
-    var chapter = chapters[index];
-    if (!chapter) return;
-    var el = $("#" + chapter.id);
-    if (!el) return;
-    goToElement(el, true);
+  function goToMoment(index) {
+    var moment = moments[index];
+    if (!moment) return;
+    goToElement($("#" + moment.id), true);
   }
 
   function goToElement(el, focus) {
@@ -916,7 +1091,7 @@
   }
 
   /* --------------------------------------------------------------------
-     Utilities: copy + print
+     Utilities: copy and print
      -------------------------------------------------------------------- */
   function setupUtilities() {
     var copyButton = $("#copy-button");
@@ -931,11 +1106,11 @@
     var copyOriginalLabel = copyButton.textContent.trim();
     var copyResetTimer = 0;
     copyButton.addEventListener("click", function () {
-      var chapterHash = chapterIds.indexOf(activeChapterId) !== -1 ? "#" + activeChapterId : "";
-      var shareUrl = window.location.href.split("#")[0] + chapterHash;
+      var hash = sectionIds.indexOf(activeSectionId) !== -1 ? "#" + activeSectionId : "";
+      var shareUrl = window.location.href.split("#")[0] + hash;
 
       function done(ok) {
-        copyButton.textContent = ok ? DATA.ui.copiedLabel : "Copy failed — use the address bar";
+        copyButton.textContent = ok ? DATA.ui.copiedLabel : "Copy failed. Use the address bar.";
         if (copyStatus) copyStatus.textContent = copyButton.textContent;
         if (copyResetTimer) window.clearTimeout(copyResetTimer);
         copyResetTimer = window.setTimeout(function () {
@@ -992,10 +1167,6 @@
       root.style.scrollBehavior = previous;
     }
 
-    // The chapters are rendered after parse, so the browser's native
-    // fragment jump may have happened before the target existed. Re-run
-    // once layout and fonts have settled, since loading type can shift
-    // the target by a few lines.
     window.setTimeout(scrollToTarget, 0);
     window.addEventListener("load", scrollToTarget, { once: true });
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(scrollToTarget);
@@ -1007,12 +1178,14 @@
      -------------------------------------------------------------------- */
   renderMeta();
   renderTimeline();
-  renderChapters();
+  renderMoments();
+  renderThemes();
+  renderEpilogue();
   renderThreads();
   renderClosing();
   renderMenu();
   renderShortcuts();
-  setupChapterInteractions();
+  setupArtifactInteractions();
   setupDialogs();
   setupKeyboard();
   setupScroll();
@@ -1021,6 +1194,5 @@
   setPreview(0);
   handleInitialHash();
 
-  // Expose a small read-only debug surface for automated content checks.
   Object.defineProperty(window, "YEAR_REVIEW_READY", { value: true, writable: false });
 })();

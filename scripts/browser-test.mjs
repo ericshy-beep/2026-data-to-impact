@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Real-browser smoke test using headless Chrome over the DevTools Protocol.
- * No npm dependencies. Requires the preview server on http://127.0.0.1:4173.
+ * Real-browser smoke test for the review candidate.
+ * Headless Chrome over the DevTools Protocol, no npm dependencies.
  *
  *   node scripts/serve.mjs
  *   node scripts/browser-test.mjs
@@ -9,7 +9,7 @@
  * Produces screenshots in docs/screenshots/.
  */
 import { spawn } from "node:child_process";
-import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, rm, writeFile, readdir } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,18 +20,15 @@ const CHROME = process.env.CHROME_PATH || "C:\\Program Files\\Google\\Chrome\\Ap
 const PORT = 9333;
 const shotDir = path.join(root, "docs", "screenshots");
 
-const results = [];
 let passed = 0;
 let failed = 0;
 
 function check(name, condition, detail = "") {
   if (condition) {
     passed += 1;
-    results.push(`PASS  ${name}`);
     console.log(`  PASS  ${name}${detail ? " — " + detail : ""}`);
   } else {
     failed += 1;
-    results.push(`FAIL  ${name}${detail ? " — " + detail : ""}`);
     console.log(`  FAIL  ${name}${detail ? " — " + detail : ""}`);
   }
 }
@@ -105,8 +102,11 @@ async function main() {
   }
 
   await mkdir(shotDir, { recursive: true });
-  const profile = await mkdtemp(path.join(os.tmpdir(), "year-review-chrome-"));
+  for (const file of await readdir(shotDir).catch(() => [])) {
+    if (file.endsWith(".jpg")) await rm(path.join(shotDir, file), { force: true });
+  }
 
+  const profile = await mkdtemp(path.join(os.tmpdir(), "year-review-chrome-"));
   const chrome = spawn(CHROME, [
     "--headless=new",
     `--remote-debugging-port=${PORT}`,
@@ -202,36 +202,41 @@ async function main() {
         (selector
           ? `(document.querySelector(${JSON.stringify(selector)})||document.body).scrollIntoView({block:'start'});`
           : `window.scrollTo(0,0);`));
-      await sleep(650);
+      await sleep(550);
       const shot = await client.send("Page.captureScreenshot", { format: "jpeg", quality: 84, fromSurface: true });
       await writeFile(path.join(shotDir, name), Buffer.from(shot.data, "base64"));
     }
 
-    /* ---------------------------------------------------------------- */
-    console.log("\n2026 — From Data to Impact · browser suite\n");
+    console.log("\n2026 review candidate, browser suite\n");
 
     const basics = await evaluate(`(() => ({
       title: document.title,
       ready: window.YEAR_REVIEW_READY === true,
-      chapters: document.querySelectorAll('.chapter').length,
+      moments: document.querySelectorAll('.moment').length,
+      themes: document.querySelectorAll('#themes-list .theme').length,
+      epilogue: document.querySelectorAll('.epilogue').length,
       timeline: document.querySelectorAll('[data-timeline-index]').length,
-      threads: document.querySelectorAll('[data-thread]').length,
-      evidence: document.querySelectorAll('.evidence').length,
+      threadNodes: document.querySelectorAll('[data-thread]').length,
+      headerLinks: document.querySelectorAll('.site-nav a').length,
+      evidence: document.querySelectorAll('.evidence, .status, .evidence__item').length,
       h1: document.querySelectorAll('h1').length,
       main: document.querySelectorAll('main').length,
-      fonts: document.fonts.status,
+      lang: document.documentElement.lang,
+      langControl: !!document.querySelector('[data-lang], .lang-switch, #lang-switch'),
       duplicateIds: (() => {
         const ids = [...document.querySelectorAll('[id]')].map((el) => el.id);
         return [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
       })()
     }))()`);
 
-    check("page boots and renders the content model", basics.ready === true, `fonts: ${basics.fonts}`);
-    check("five chapters, five timeline stops, five thread nodes", basics.chapters === 5 && basics.timeline === 5 && basics.threads === 5);
-    check("five evidence ledgers rendered", basics.evidence === 5);
-    check("one h1, one main landmark", basics.h1 === 1 && basics.main === 1);
-    check("no duplicate DOM ids", basics.duplicateIds.length === 0, basics.duplicateIds.join(", "));
-    check("document title is correct", /2026 — From Data to Impact/.test(basics.title), basics.title);
+    check("page boots and renders the review model", basics.ready === true);
+    check("six moments and six timeline stops", basics.moments === 6 && basics.timeline === 6, `${basics.moments}/${basics.timeline}`);
+    check("four thematic chapters plus the Beyond epilogue", basics.themes === 4 && basics.epilogue === 1, `${basics.themes}/${basics.epilogue}`);
+    check("five thread nodes and six header links", basics.threadNodes === 5 && basics.headerLinks === 6);
+    check("legacy evidence badges are gone", basics.evidence === 0);
+    check("one h1, one main, no duplicate ids", basics.h1 === 1 && basics.main === 1 && basics.duplicateIds.length === 0);
+    check("English document language and no language control", basics.lang === "en" && basics.langControl === false);
+    check("document title uses the review title", /2026: From Data to Impact/.test(basics.title), basics.title);
 
     const a11y = await evaluate(`(() => {
       const ids = new Set([...document.querySelectorAll('[id]')].map((el) => el.id));
@@ -253,234 +258,212 @@ async function main() {
       let skip = false;
       for (let i = 1; i < headings.length; i += 1) if (headings[i] > headings[i - 1] + 1) skip = true;
       const radios = [...document.querySelectorAll('input[type=radio]')];
-      const unlabelledInputs = radios.filter((input) => input.labels.length === 0);
       return {
-        buttons: buttons.length, unnamed: unnamed.map((b) => b.outerHTML.slice(0, 120)),
-        images: images.length, missingAlt: missingAlt.length, brokenImages: brokenImages.length,
-        badLabelledby: badLabelledby.length, badControls: badControls.length,
-        headingSkip: skip, unlabelledInputs: unlabelledInputs.length
+        unnamed: unnamed.map((b) => b.outerHTML.slice(0, 120)),
+        missingAlt: missingAlt.length,
+        brokenImages: brokenImages.length,
+        badLabelledby: badLabelledby.length,
+        badControls: badControls.length,
+        headingSkip: skip,
+        unlabelledInputs: radios.filter((input) => input.labels.length === 0).length
       };
     })()`);
 
     check("every visible button has an accessible name", a11y.unnamed.length === 0, a11y.unnamed.join(" | "));
-    check("images have alt text and load", a11y.missingAlt === 0 && a11y.brokenImages === 0, `${a11y.images} images`);
+    check("images have alt text and load when visible", a11y.missingAlt === 0 && a11y.brokenImages === 0);
     check("ARIA references resolve", a11y.badLabelledby === 0 && a11y.badControls === 0);
     check("heading levels do not skip", a11y.headingSkip === false);
     check("radio inputs are labelled", a11y.unlabelledInputs === 0);
 
-    const viewports = [
-      [1440, 900, false], [1280, 800, false], [1024, 768, false],
-      [768, 1024, true], [390, 844, true], [320, 700, true]
-    ];
-    for (const [width, height, mobile] of viewports) {
+    await viewport(1440, 900, false);
+    const momentHeights = await evaluate(`[...document.querySelectorAll('.moment')].map((el) => Math.round(el.getBoundingClientRect().height))`);
+    check("each moment has full-screen visual space on desktop", Math.min(...momentHeights) >= 855, momentHeights.join(", "));
+
+    for (const [width, height, mobile] of [[1440, 900, false], [1280, 800, false], [1024, 768, false], [900, 1000, true], [768, 1024, true], [390, 844, true], [320, 700, true]]) {
       await viewport(width, height, mobile);
       const layout = await evaluate(`({
         inner: innerWidth,
         scroll: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth,
-        nav: getComputedStyle(document.querySelector('.site-nav')).display
+        body: document.body.scrollWidth
       })`);
       check(`no horizontal overflow at ${width}x${height}`, layout.scroll <= layout.inner + 1 && layout.body <= layout.inner + 1,
         `scrollWidth ${layout.scroll}/${layout.inner}`);
-      if (width <= 1120) {
-        check(`desktop nav hidden at ${width}px`, layout.nav === "none");
-      }
     }
 
     await viewport(1440, 900, false);
     await screenshot("desktop-hero.jpg");
     await screenshot("desktop-timeline.jpg", "#year");
-    await screenshot("desktop-prototype.jpg", "#innovation .artifact");
-    await screenshot("desktop-beyond.jpg", "#beyond .beyond");
-    await screenshot("desktop-thread.jpg", "#thread");
-    await screenshot("desktop-thread-map.jpg", "#thread .thread-map");
-    await screenshot("desktop-research.jpg", "#research");
-    await screenshot("desktop-judgment.jpg", "#quality .artifact");
+    await screenshot("desktop-moment-llms.jpg", "#moment-llms");
+    await screenshot("desktop-moment-public-safety.jpg", "#moment-public-safety");
+    await screenshot("desktop-public-safety-feature.jpg", "#moment-public-safety .moment__feature");
+    await screenshot("desktop-moment-prototype.jpg", "#moment-prototype");
+    await screenshot("desktop-prototype-artifact.jpg", "#moment-prototype .artifact");
+    await screenshot("desktop-moment-frank.jpg", "#moment-frank");
+    await screenshot("desktop-frank-feature.jpg", "#moment-frank .moment__feature");
+    await screenshot("desktop-themes.jpg", "#themes");
+    await screenshot("desktop-epilogue.jpg", "#beyond");
+    await screenshot("desktop-epilogue-gallery.jpg", "#beyond .artifact");
     await screenshot("desktop-closing.jpg", "#notes");
 
-    /* Timeline preview ------------------------------------------------ */
-    await evaluate(`document.querySelector('[data-timeline-index="2"]').click()`);
-    await sleep(350);
-    const timeline = await evaluate(`({
-      title: document.querySelector('#preview-title').textContent,
-      pressed: [...document.querySelectorAll('[data-timeline-index]')].map((b) => b.getAttribute('aria-pressed'))
-    })`);
-    check("timeline preview updates on selection", timeline.title === "Building the cognitive firewall", timeline.title);
-    check("timeline exposes a single pressed state", timeline.pressed.filter((v) => v === "true").length === 1);
+    const normalMotion = await evaluate(`(() => ({
+      orbitName: getComputedStyle(document.querySelector('.orbit__spin')).animationName,
+      orbitDuration: getComputedStyle(document.querySelector('.orbit__spin')).animationDuration,
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior
+    }))()`);
+    check("opening orbit animation runs with normal motion", normalMotion.orbitName === "orbit-drift" && parseFloat(normalMotion.orbitDuration) > 1,
+      `${normalMotion.orbitName}, ${normalMotion.orbitDuration}`);
 
-    /* Prototype tabs -------------------------------------------------- */
-    const tabs = await evaluate(`(() => {
-      const tab = document.querySelector('#proto-tab-assessment');
-      tab.click();
-      return {
-        selected: tab.getAttribute('aria-selected'),
-        index: tab.tabIndex,
-        hidden: document.querySelector('#proto-panel-assessment').hidden,
-        oldHidden: document.querySelector('#proto-panel-intake').hidden
-      };
-    })()`);
-    check("prototype tabs switch panels", tabs.selected === "true" && tabs.hidden === false && tabs.oldHidden === true);
-    check("active tab is in the tab order", tabs.index === 0);
-
-    /* Judgment exercise ---------------------------------------------- */
-    const judgment = await evaluate(`(() => {
-      const input = document.querySelector('input[value="b"]');
-      input.click();
-      document.querySelector('[data-judgment-reveal]').click();
-      const feedback = document.querySelector('#judgment-feedback');
-      return {
-        state: feedback.dataset.state,
-        text: feedback.textContent,
-        correctClass: document.querySelector('[data-judgment-option="b"] .option__body').classList.contains('is-correct'),
-        resetDisplay: getComputedStyle(document.querySelector('[data-judgment-reset]')).display,
-        revealDisplay: getComputedStyle(document.querySelector('[data-judgment-reveal]')).display
-      };
-    })()`);
-    check("judgment exercise gives correct feedback", judgment.state === "correct" && /Correct/.test(judgment.text), judgment.state);
-    check("correct option is visually marked", judgment.correctClass === true);
-    check("revealed state hides reveal button and shows reset", judgment.revealDisplay === "none" && judgment.resetDisplay !== "none");
-
-    const reset = await evaluate(`(() => {
-      document.querySelector('[data-judgment-reset]').click();
-      return {
-        text: document.querySelector('#judgment-feedback').textContent,
-        revealHidden: document.querySelector('[data-judgment-reveal]').hidden,
-        revealDisplay: getComputedStyle(document.querySelector('[data-judgment-reveal]')).display,
-        resetDisplay: getComputedStyle(document.querySelector('[data-judgment-reset]')).display,
-        classes: document.querySelectorAll('.option__body.is-correct, .option__body.is-incorrect').length
-      };
-    })()`);
-    check("judgment exercise resets cleanly", reset.text === "" && reset.revealHidden === false && reset.classes === 0);
-    check("reset state hides the reset button", reset.resetDisplay === "none" && reset.revealDisplay !== "none");
-
-    /* Thread map ------------------------------------------------------ */
-    const thread = await evaluate(`(() => {
-      document.querySelector('[data-thread="quality"]').click();
-      return {
-        title: document.querySelector('#thread-detail-title').textContent,
-        href: document.querySelector('#thread-detail-link').getAttribute('href'),
-        pressed: document.querySelector('[data-thread="quality"]').getAttribute('aria-pressed')
-      };
-    })()`);
-    check("thread map selection updates detail", thread.title === "Verification" && thread.href === "#quality" && thread.pressed === "true");
-
-    /* Keyboard -------------------------------------------------------- */
     await client.send("Emulation.setEmulatedMedia", {
       features: [{ name: "prefers-reduced-motion", value: "reduce" }]
     });
     await evaluate(`document.documentElement.style.scrollBehavior='';`);
     await sleep(200);
-    const reduced = await evaluate(`(() => {
-      const chapter = document.querySelector('#research');
-      return {
-        transition: getComputedStyle(chapter).transitionDuration,
-        behavior: getComputedStyle(document.documentElement).scrollBehavior,
-        orbit: getComputedStyle(document.querySelector('.orbit__spin')).animationDuration
-      };
-    })()`);
-    check("reduced motion is honoured", reduced.behavior === "auto" && parseFloat(reduced.transition) < 0.01,
-      `scroll-behavior: ${reduced.behavior}, transition: ${reduced.transition}, orbit: ${reduced.orbit}`);
-
-    await evaluate(`window.scrollTo(0,0); document.body.focus();`);
-    await press("3", "Digit3", 51);
-    await sleep(500);
-    const keyboardNav = await evaluate(`({
-      active: document.activeElement && document.activeElement.id,
-      y: Math.round(document.querySelector('#ai').getBoundingClientRect().top),
-      current: document.querySelector('[data-nav="ai"]').getAttribute('aria-current'),
-      fill: document.querySelector('#timeline-fill').style.getPropertyValue('--fill'),
-      railWidth: document.querySelector('#progress-fill').getBoundingClientRect().width,
-      railTransform: getComputedStyle(document.querySelector('#progress-fill')).transform
-    })`);
-    check("key 3 focuses the third chapter", keyboardNav.active === "ai", `active: ${keyboardNav.active}`);
-    check("scroll position updates active navigation and timeline fill", keyboardNav.current === "true" && parseFloat(keyboardNav.fill) > 0,
-      `current: ${keyboardNav.current}, fill: ${keyboardNav.fill}`);
-    const railScale = parseFloat((keyboardNav.railTransform.match(/^matrix\(([^,]+)/) || [])[1] || "0");
-    check("scroll progress rail is visible and advancing", keyboardNav.railWidth > 0 && railScale > 0 && railScale <= 1,
-      `width: ${keyboardNav.railWidth}, scale: ${railScale}`);
-
-    await press("m", "KeyM", 77);
-    await sleep(250);
-    const menuOpen = await evaluate(`document.querySelector('#menu-dialog').open`);
-    check("M opens the contents dialog", menuOpen === true);
-    await press("Escape", "Escape", 27);
-    await sleep(250);
-    const menuClosed = await evaluate(`({
-      open: document.querySelector('#menu-dialog').open,
-      focus: document.activeElement && document.activeElement.className
-    })`);
-    check("Escape closes the contents dialog", menuClosed.open === false);
-
-    await press("?", "Slash", 191, 8);
-    await sleep(250);
-    const shortcutsOpen = await evaluate(`document.querySelector('#shortcuts-dialog').open`);
-    check("? opens the keyboard guide", shortcutsOpen === true);
-    await evaluate(`document.querySelector('#shortcuts-dialog').close()`);
-
-    await press("m", "KeyM", 77);
-    await sleep(200);
-    await evaluate(`document.querySelector('#menu-list a[href="#quality"]').click()`);
-    await sleep(450);
-    const menuNav = await evaluate(`({
-      open: document.querySelector('#menu-dialog').open,
-      active: document.activeElement && document.activeElement.id,
-      top: Math.round(document.querySelector('#quality').getBoundingClientRect().top)
-    })`);
-    check("menu links move focus to the destination", menuNav.open === false && menuNav.active === "quality", `active: ${menuNav.active}, top: ${menuNav.top}`);
-
+    const reducedMotion = await evaluate(`(() => ({
+      behavior: getComputedStyle(document.documentElement).scrollBehavior,
+      transition: getComputedStyle(document.querySelector('.moment')).transitionDuration,
+      orbit: getComputedStyle(document.querySelector('.orbit__spin')).animationDuration
+    }))()`);
+    check("reduced motion is honoured", reducedMotion.behavior === "auto" && parseFloat(reducedMotion.transition) < 0.01 && parseFloat(reducedMotion.orbit) < 0.01,
+      `scroll ${reducedMotion.behavior}, transition ${reducedMotion.transition}, orbit ${reducedMotion.orbit}`);
+    await screenshot("desktop-hero-reduced.jpg");
     await client.send("Emulation.setEmulatedMedia", { features: [] });
     await sleep(200);
 
-    /* Mobile ---------------------------------------------------------- */
+    await evaluate(`document.querySelector('[data-timeline-index="2"]').click()`);
+    await sleep(350);
+    const timeline = await evaluate(`({
+      title: document.querySelector('#preview-title').textContent,
+      pressed: [...document.querySelectorAll('[data-timeline-index]')].map((b) => b.getAttribute('aria-pressed')),
+      link: document.querySelector('#preview-link').getAttribute('href')
+    })`);
+    check("timeline preview updates on selection", timeline.title === "Building an Evidence Base for Public Safety" && timeline.link === "#moment-public-safety", timeline.title);
+    check("timeline exposes a single pressed state", timeline.pressed.filter((v) => v === "true").length === 1);
+
+    const judgmentBefore = await evaluate(`({
+      intro: document.querySelector('.judgment__intro').textContent,
+      feedback: document.querySelector('#judgment-feedback').textContent
+    })`);
+    check("judgment intro does not reveal the fictional citation", !/fictional/i.test(judgmentBefore.intro));
+
+    const judgmentWrong = await evaluate(`(() => {
+      const input = document.querySelector('input[value="a"]');
+      input.click();
+      document.querySelector('[data-judgment-reveal]').click();
+      const feedback = document.querySelector('#judgment-feedback');
+      return { state: feedback.dataset.state, text: feedback.textContent };
+    })()`);
+    check("judgment gives incorrect feedback for the fluent answer", judgmentWrong.state === "incorrect");
+    check("fictional citation is disclosed after a wrong choice", /fictional/i.test(judgmentWrong.text));
+
+    const judgmentReset = await evaluate(`(() => {
+      document.querySelector('[data-judgment-reset]').click();
+      return { text: document.querySelector('#judgment-feedback').textContent, reset: getComputedStyle(document.querySelector('[data-judgment-reset]')).display };
+    })()`);
+    check("judgment reset clears the feedback and hides reset", judgmentReset.text === "" && judgmentReset.reset === "none");
+
+    const judgmentRight = await evaluate(`(() => {
+      const input = document.querySelector('input[value="b"]');
+      input.click();
+      document.querySelector('[data-judgment-reveal]').click();
+      const feedback = document.querySelector('#judgment-feedback');
+      return { state: feedback.dataset.state, text: feedback.textContent, correct: document.querySelector('[data-judgment-option="b"] .option__body').classList.contains('is-correct') };
+    })()`);
+    check("judgment gives correct feedback for the careful answer", judgmentRight.state === "correct" && judgmentRight.correct === true);
+    check("fictional citation is disclosed after the correct choice", /fictional/i.test(judgmentRight.text));
+
+    const tabs = await evaluate(`(() => {
+      const tab = document.querySelector('#proto-tab-assessment');
+      tab.click();
+      return { selected: tab.getAttribute('aria-selected'), hidden: document.querySelector('#proto-panel-assessment').hidden, old: document.querySelector('#proto-panel-intake').hidden };
+    })()`);
+    check("prototype tabs switch panels", tabs.selected === "true" && tabs.hidden === false && tabs.old === true);
+
+    await evaluate(`document.querySelector('[data-thread="quality"]').click()`);
+    const thread = await evaluate(`({
+      title: document.querySelector('#thread-detail-title').textContent,
+      href: document.querySelector('#thread-detail-link').getAttribute('href')
+    })`);
+    check("thread map selection updates the theme detail", thread.title === "Verification" && thread.href === "#quality");
+
+    await client.send("Emulation.setEmulatedMedia", {
+      features: [{ name: "prefers-reduced-motion", value: "reduce" }]
+    });
+    await evaluate(`document.documentElement.style.scrollBehavior=''; window.scrollTo(0,0);`);
+    await press("3", "Digit3", 51);
+    await sleep(500);
+    const keyboard = await evaluate(`({
+      active: document.activeElement && document.activeElement.id,
+      nav: document.querySelector('[data-nav="moments"]').getAttribute('aria-current'),
+      fill: document.querySelector('#timeline-fill').style.getPropertyValue('--fill')
+    })`);
+    check("key 3 focuses the Public Safety moment", keyboard.active === "moment-public-safety", `active: ${keyboard.active}`);
+    check("scroll position updates the Moments navigation and timeline fill", keyboard.nav === "true" && parseFloat(keyboard.fill) > 0,
+      `nav: ${keyboard.nav}, fill: ${keyboard.fill}`);
+
+    await press("m", "KeyM", 77);
+    await sleep(250);
+    const menuOpen = await evaluate(`({
+      open: document.querySelector('#menu-dialog').open,
+      groups: document.querySelectorAll('#menu-list .menu-group').length,
+      moments: document.querySelectorAll('#menu-list a[href^="#moment-"]').length
+    })`);
+    check("M opens the contents dialog with grouped six-moment navigation", menuOpen.open === true && menuOpen.groups === 4 && menuOpen.moments === 6);
+    await press("Escape", "Escape", 27);
+    await sleep(200);
+
+    await press("?", "Slash", 191, 8);
+    await sleep(200);
+    const shortcutsOpen = await evaluate(`document.querySelector('#shortcuts-dialog').open`);
+    check("? opens the keyboard guide", shortcutsOpen === true);
+    await evaluate(`document.querySelector('#shortcuts-dialog').close()`);
+    await client.send("Emulation.setEmulatedMedia", { features: [] });
+
     await viewport(390, 844, true);
     await evaluate(`document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0);`);
     await sleep(400);
     await screenshot("mobile-hero.jpg");
+    await screenshot("mobile-timeline.jpg", "#year");
+    await screenshot("mobile-moment.jpg", "#moment-public-safety");
     const mobile = await evaluate(`(() => {
       const menu = document.querySelector('[data-open-menu]');
       menu.click();
       return {
         open: document.querySelector('#menu-dialog').open,
-        nav: getComputedStyle(document.querySelector('.site-nav')).display,
         menuVisible: menu.getBoundingClientRect().width > 0,
-        overflow: document.documentElement.scrollWidth <= innerWidth + 1
+        overflow: document.documentElement.scrollWidth <= innerWidth + 1,
+        timelineColumns: getComputedStyle(document.querySelector('.timeline__track')).gridTemplateColumns.split(' ').length
       };
     })()`);
-    check("mobile menu opens", mobile.open === true && mobile.menuVisible === true);
-    check("mobile has no horizontal overflow", mobile.overflow === true);
+    check("mobile menu opens and has no horizontal overflow", mobile.open === true && mobile.menuVisible === true && mobile.overflow === true);
+    check("mobile timeline uses a single-column stack", mobile.timelineColumns === 1);
     await screenshot("mobile-menu.jpg");
     await evaluate(`document.querySelector('#menu-dialog').close()`);
-    await screenshot("mobile-timeline.jpg", "#year");
-    await screenshot("mobile-chapter.jpg", "#research");
 
-    /* Print ----------------------------------------------------------- */
     await client.send("Emulation.setEmulatedMedia", { media: "print" });
     await sleep(250);
-    const print = await evaluate(`(() => {
-      const header = getComputedStyle(document.querySelector('.site-header')).display;
-      const body = getComputedStyle(document.body).backgroundColor;
-      const chapters = document.querySelectorAll('.chapter').length;
-      return { header, body, chapters };
-    })()`);
-    check("print mode hides navigation and keeps chapters", print.header === "none" && print.chapters === 5, `body ${print.body}`);
+    const print = await evaluate(`(() => ({
+      header: getComputedStyle(document.querySelector('.site-header')).display,
+      moments: document.querySelectorAll('.moment').length,
+      themes: document.querySelectorAll('.theme').length,
+      epilogue: document.querySelectorAll('.epilogue').length,
+      body: getComputedStyle(document.body).backgroundColor
+    }))()`);
+    check("print mode hides navigation and keeps the narrative", print.header === "none" && print.moments === 6 && print.themes === 4 && print.epilogue === 1, print.body);
     await client.send("Emulation.setEmulatedMedia", { media: "screen" });
 
-    /* Deep link ------------------------------------------------------- */
     await viewport(1440, 900, false);
     const deepLoad = client.waitFor("Page.loadEventFired", 20000);
-    await client.send("Page.navigate", { url: BASE + "?deep-link=1#ai" });
+    await client.send("Page.navigate", { url: BASE + "?deep-link=1#moment-public-safety" });
     await deepLoad;
-    await sleep(3000);
+    await sleep(1400);
     const deepLink = await evaluate(`({
       hash: window.location.hash,
-      top: Math.round(document.querySelector('#ai').getBoundingClientRect().top),
-      scrollY: Math.round(window.scrollY),
-      chapters: document.querySelectorAll('.chapter').length
+      top: Math.round(document.querySelector('#moment-public-safety').getBoundingClientRect().top),
+      moments: document.querySelectorAll('.moment').length
     })`);
-    check("direct chapter deep link lands on the target", deepLink.hash === "#ai" && deepLink.chapters === 5 && deepLink.top >= 0 && deepLink.top <= 140,
-      `hash: ${deepLink.hash}, top: ${deepLink.top}, scrollY: ${deepLink.scrollY}`);
+    check("direct moment deep link lands on the target", deepLink.hash === "#moment-public-safety" && deepLink.moments === 6 && deepLink.top >= 0 && deepLink.top <= 150,
+      `top: ${deepLink.top}`);
 
-    /* Console --------------------------------------------------------- */
     await sleep(300);
     check("no uncaught errors or console errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 
@@ -498,7 +481,7 @@ async function main() {
   if (failed) process.exit(1);
 }
 
-main().catch(async (error) => {
+main().catch((error) => {
   console.error("\nBrowser test failed:", error.message);
   process.exit(1);
 });

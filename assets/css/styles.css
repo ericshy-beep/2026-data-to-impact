@@ -1,5 +1,5 @@
 /* ==========================================================================
-   2026 — From Data to Impact
+   2026: From Data to Impact
    Stylesheet. Editorial system: graphite ground, warm ink, restrained gold
    and cyan. No frameworks, no build step.
    ========================================================================== */
@@ -617,7 +617,7 @@ main:focus { outline: none; }
   position: absolute;
   top: 30px;
   left: 7px;
-  width: 80%;
+  width: 83.3333%;
   height: 1px;
   background: var(--line);
 }
@@ -631,7 +631,7 @@ main:focus { outline: none; }
 .timeline__track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
 }
 .timeline__step { position: relative; padding-right: clamp(0.5rem, 1.6vw, 1.5rem); }
@@ -758,6 +758,190 @@ main:focus { outline: none; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
+}
+.tag--link {
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.tag--link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* 09b. Moments and themes ------------------------------------------------ */
+.moment {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(5rem, 10vh, 8rem);
+}
+.moment .chapter__inner { align-items: center; width: 100%; }
+.moment .chapter__body { width: 100%; }
+.moment .chapter__header { max-width: 54rem; }
+.moment__period {
+  margin-top: 1.1rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.chapter[data-accent="cyan"] .moment__period { color: var(--cyan); }
+.moment__why {
+  max-width: 38ch;
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-style: italic;
+  line-height: 1.18;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.moment__why-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.moment__copy {
+  max-width: 64ch;
+  margin-top: clamp(2rem, 4vw, 3.2rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.moment__copy p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink-muted);
+}
+.moment__copy p + p { margin-top: 1rem; }
+.moment__result-box {
+  max-width: 46rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-left: clamp(1.1rem, 3vw, 2rem);
+  border-left: 1px solid var(--gold);
+}
+.chapter[data-accent="cyan"] .moment__result-box { border-left-color: var(--cyan); }
+.moment__result {
+  max-width: 34ch;
+  margin-top: 0.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.moment__feature {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(135deg, rgba(216, 181, 107, 0.04), transparent 48%),
+    var(--bg-elev);
+}
+.moment__feature-head {
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+.moment__feature-head h3 {
+  margin-top: 0.65rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.moment__feature-list {
+  display: grid;
+  padding: 0 clamp(1.3rem, 3vw, 2rem);
+}
+.moment__feature-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.4fr) minmax(0, 1.6fr);
+  gap: 1.2rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.moment__feature-row:last-child { border-bottom: 0; }
+.moment__feature-row dt {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.moment__feature-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.moment__feature-note {
+  padding: 1rem clamp(1.3rem, 3vw, 2rem) 1.3rem;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--ink-faint);
+}
+.moment__related,
+.theme__related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.moment__related-label,
+.theme__related-label {
+  margin-right: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.themes-section {
+  padding: var(--section-y) 0 calc(var(--section-y) * 0.5);
+  border-top: 1px solid var(--line);
+}
+.themes-section .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.theme { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.theme__related { margin-top: 1.5rem; }
+
+.epilogue {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+.epilogue__thanks {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.epilogue__thanks .eyebrow {
+  justify-content: center;
+  color: var(--gold);
+}
+.epilogue__thanks-text {
+  max-width: 24ch;
+  margin: 1.2rem auto 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.08;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.menu-group { display: grid; }
+.menu-group + .menu-group { margin-top: 1.6rem; }
+.menu-group__label {
+  margin-bottom: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
 
 /* 10. Chapters ----------------------------------------------------------- */
@@ -1695,6 +1879,30 @@ kbd {
   .timeline__preview { grid-template-columns: 5rem minmax(0, 1fr); }
   .timeline__preview-note { grid-column: 1 / -1; padding-left: 0; padding-top: 1rem; border-left: 0; border-top: 1px solid var(--line); }
 
+  .timeline__track {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .timeline__line {
+    top: calc(0.95rem + 7.5px); bottom: 1.5rem; left: calc(0.55rem + 7.5px); right: auto;
+    width: 1px; height: auto;
+  }
+  .timeline__line-fill { width: 100% !important; height: var(--fill, 0%); transition: height 0.5s var(--ease); }
+  .timeline__step { display: block; padding-right: 0; }
+  .timeline__node { padding: 0.7rem 0 0.7rem 2.7rem; min-height: 44px; }
+  .timeline__node::before { top: 0.95rem; left: 0.55rem; }
+  .timeline__node::after { top: 1.12rem; left: 0.84rem; }
+  .timeline__node:hover,
+  .timeline__node[aria-pressed="true"] { background: rgba(236, 232, 223, 0.025); }
+  .timeline__name { font-size: 1.35rem; }
+
+  .moment {
+    display: block;
+    min-height: auto;
+    padding-block: var(--section-y);
+  }
+  .moment .chapter__inner { align-items: start; }
+
   .chapter__inner { grid-template-columns: 1fr; gap: 1.4rem; }
   .chapter__aside {
     position: static;
@@ -1780,7 +1988,7 @@ kbd {
   .timeline__node::after { top: 1.12rem; left: 0.84rem; }
   .timeline__node:hover,
   .timeline__node[aria-pressed="true"] { background: rgba(236, 232, 223, 0.025); }
-  .timeline__status { display: none; }
+  .timeline__status { display: block; margin-top: 0.3rem; font-size: 0.56rem; }
   .timeline__name { font-size: 1.35rem; }
 
   .timeline__preview { grid-template-columns: 1fr; gap: 1rem; }
@@ -1789,6 +1997,10 @@ kbd {
   .focus-grid { grid-template-columns: 1fr; }
   .focus-card { border-right: 0; border-bottom: 1px solid var(--line); }
   .focus-card:last-child { border-bottom: 0; }
+
+  .moment__feature-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .moment__related,
+  .theme__related { align-items: flex-start; }
 
   .evidence__item { grid-template-columns: 1fr; gap: 0.5rem; }
 

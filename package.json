@@ -1,9 +1,9 @@
 {
   "name": "2026-from-data-to-impact",
-  "version": "1.0.0",
+  "version": "1.1.0-review",
   "private": true,
   "type": "module",
-  "description": "A standalone editorial year-in-review for the Handshake Learn Challenge.",
+  "description": "A standalone editorial retrospective for the Handshake Learn Challenge, with six moments and five thematic chapters.",
   "author": "Eric Shynnier",
   "license": "UNLICENSED",
   "engines": {
@@ -13,6 +13,7 @@
     "build": "node scripts/build.mjs",
     "test": "node scripts/test.mjs",
     "test:browser": "node scripts/browser-test.mjs",
+    "review:notes": "node scripts/generate-review.mjs",
     "preview": "node scripts/serve.mjs"
   }
 }

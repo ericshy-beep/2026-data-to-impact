@@ -1,39 +1,48 @@
 # Changelog
 
-All notable changes to this project are documented here.
-Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning is semantic.
+All notable changes to this project are documented here. Format follows Keep a Changelog. Versioning is semantic.
 
-## [1.0.0] — 2026-12-11
+## [1.1.0-review] - 2026-12-12
+
+Review candidate for author approval. Not published.
 
 ### Added
 
-- Five-chapter editorial year-in-review: Research, Innovation, Artificial Intelligence, Quality Assurance, Beyond Work.
-- Data-driven content model (`assets/js/content.js`) with separate presentation logic.
-- Interactive timeline with live previews, scroll-linked progress and keyboard support.
-- Thread map connecting the five movements through an "Impact" centre.
-- Accessible Digital Case Management walkthrough with three tabbed steps and synthetic record `DEMO-0000`.
-- Human-judgment exercise on AI evaluation with native radio controls and live feedback.
-- Beyond-work gallery with original Raul SVG illustration.
-- Contents and keyboard-shortcut dialogs using native `<dialog>`.
-- Keyboard shortcuts: `1–5`, `J/K`, `T`, `M`, `?`.
-- Scroll progress rail, active-chapter navigation, reveal animations and reduced-motion handling.
-- Print stylesheet for PDF export.
-- Data-integrity statement and per-chapter evidence ledgers with documented/pending statuses.
-- Zero-dependency preview, build and test scripts.
-- GitHub Pages deployment workflow, README, integrity checklist and test report.
-- `.nojekyll` and relative asset paths for project-site hosting.
+- Six dated moments: Evaluating LLMs, Designing Better Information Flows, Building an Evidence Base for Public Safety, From Records to a Working Prototype, Semantic Disguises and Cognitive Firewalls, and Building Frank, Then Building With Him.
+- Full-screen moment sections on desktop, with natural height on smaller screens.
+- Six-stop interactive timeline with month labels, previews and direct links.
+- Five thematic chapters, with Beyond Work as the epilogue.
+- Review report with the public copy, open items, discretion audit and approval checklist.
+- English locale metadata and prepared Portuguese pending locale.
+- Browser tests for six moments, five themes, disclosure timing, 320 px, reduced motion and deep links.
 
-### Notes
+### Changed
 
-- Published to GitHub Pages on 11 December 2026: https://ericshy-beep.github.io/2026-data-to-impact/
-- Source repository: https://github.com/ericshy-beep/2026-data-to-impact
-- Specific dates, volumes, findings and outcomes remain **pending validation**; no achievement, metric or date about the author's work has been estimated or invented. The labelled judgment exercise contains a fictional citation for teaching purposes.
-- No institutional data, confidential records, analytics or trackers are included.
+- The timeline now tells the chronological story; the five chapters are thematic navigation.
+- Public copy rewritten for first-person, concrete action and month-level dates.
+- The Digital Case Management walkthrough moved into the prototype moment.
+- The judgment exercise moved into the Evaluating LLMs moment.
+- The Beyond Work chapter became the final epilogue with the Raul gallery and a short thank-you.
+- Public copy and versioned documentation avoid editorial em dashes and en dashes.
+- Repeated evidence badges were removed. Open factual items moved to the review report.
+- The former external platform name and internal identifiers were removed from content, metadata and new screenshots.
 
-### Fixed after independent review
+### Fixed
 
-- Scroll-progress rail was zero-width; it now renders and scales with page progress.
-- Desktop timeline rail now starts and ends exactly at the first and last chapter markers.
-- Copy-link label reset timer no longer races on repeated clicks.
-- Reduced-motion browser check now clears the test's inline scroll style and verifies computed transition/animation durations.
-- Unused UI strings were removed from the content model; author, challenge, deadline, language, version, title and description now render from metadata.
+- Progress rail, timeline alignment, copy timer, reduced motion and deep-link behavior carried forward from version 1.0.
+
+## [1.0.0] - 2026-12-11
+
+Initial public version. Published at https://ericshy-beep.github.io/2026-data-to-impact/.
+
+### Added
+
+- Five-chapter editorial year in review.
+- Interactive timeline, thread map, Digital Case Management walkthrough, judgment exercise and Raul illustration.
+- Keyboard shortcuts, deep links, print styles and reduced-motion support.
+- Data integrity statement and evidence ledgers.
+- GitHub Pages workflow and deployment documentation.
+
+### Note
+
+Version 1.0 named an external review platform in the QA chapter and evidence ledger. Version 1.1 removes that name from the candidate. The old version remains in the published site and repository history until the author approves the replacement.

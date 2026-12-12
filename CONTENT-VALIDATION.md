@@ -1,56 +1,77 @@
-# Content validation checklist
+# Content validation
 
-This file protects the project's data integrity. The public page reports only scope named in the author's brief. Complete this checklist before adding or upgrading any claim from **Pending validation** to a verified statement.
+**Status:** review candidate, awaiting author approval. Not published.
+**Branch:** review/2026-retrospective
+**Base:** main at 500e34c
+
+This checklist protects the review's data integrity. The public candidate uses only the milestones supplied for this revision. Open factual questions are recorded in `REVIEW-NOTES.md` and must be closed before publication.
 
 ## Rules
 
-1. **No invented specifics.** Do not add a date, count, percentage, ranking, award, outcome or deployment claim without a source.
-2. **One source per claim.** Record the artifact (file, URL, report, certificate) in the table below.
-3. **Public information only.** Remove institutional names, personal case data, confidential records and anything covered by a duty of secrecy.
-4. **Label illustrations.** Conceptual interfaces, sample records and exercises stay visibly labelled as illustrative.
-5. **When in doubt, keep it pending.** "Pending validation" is an honest, acceptable status.
-
-## Claims currently on the page
-
-| Chapter | Claim | Current status | Evidence needed to upgrade |
-| --- | --- | --- | --- |
-| Research | Applied research in public administration | Documented in brief | Project title, dates, institution (only if public), deliverable |
-| Research | Juvenile justice system assessment | Documented in brief | Scope, method, dates, public artifacts; no case data |
-| Research | Information management / evidence-based decisions | Documented in brief | Artifacts or published outputs |
-| Innovation | Digital information systems development | Documented in brief | System purpose, dates, deployment status |
-| Innovation | Workflow automation | Documented in brief | Process, outcome, measured impact (with method) |
-| Innovation | Digital Case Management prototype | Documented in brief | Prototype maturity, features, demo link |
-| AI | Semantic disguises / social engineering in LLMs | Documented in brief | Experiment notes, dataset provenance, findings |
-| AI | Cognitive firewall research | Documented in brief | Framework description, publication or repository |
-| AI | Agentic architecture experiments | Documented in brief | Architectures tested, results, limitations |
-| QA | Terminal Tasks technical reviews | Documented in brief | Review volume/scope (only if sourced), examples cleared for publication |
-| QA | Software testing and verification | Documented in brief | Projects, methods, coverage — only with evidence |
-| QA | Human judgment in AI evaluation | Documented in brief | Study design, findings, limitations |
-| Beyond | Music, guitars, martial arts, cooking, Raul | Documented in brief | No additional disclosure required |
+1. No invented date, metric, result, attribution or institutional detail.
+2. Dates use the month references supplied for this revision. Day-level dates require author confirmation.
+3. The external review platform, internal systems and queue names remain withheld.
+4. CRISP/UFMG appears only in the authorized Public Safety highlight.
+5. The case walkthrough uses synthetic data. The judgment exercise is illustrative.
+6. If a fact is not confirmed, it stays in the review report rather than the public copy.
 
 ## Dates
 
-- Challenge deadline: **18 December 2026** (supplied in the brief).
-- Automated content audit date on the page: **11 December 2026**.
-- Chapter dates: deliberately omitted. The sequence is narrative, not calendar-verified.
+| Moment | Public reference | Status |
+| --- | --- | --- |
+| Evaluating LLMs | From February 2026, technical review in November 2026 | Supplied for review |
+| Designing Better Information Flows | July 2026 | Supplied for review |
+| Building an Evidence Base for Public Safety | Throughout 2026, seminar in November 2026 | Supplied for review |
+| From Records to a Working Prototype | Staged development, integration tested in November 2026 | Supplied for review |
+| Semantic Disguises and Cognitive Firewalls | Research through 2026, manuscript revision in December 2026 | Supplied for review |
+| Building Frank, Then Building With Him | December 2026 | Supplied for review |
 
-## Automated review — completed 11 December 2026
+No day-level dates are used in the six moments.
 
-- [x] Static suite passes with 24 checks (content model, links, contrast, privacy, deployment).
-- [x] Headless Chrome suite passes with 44 checks (layout, keyboard, ARIA, dialogs, print, deep links).
-- [x] No percentages or unsupported achievement language in chapter prose.
-- [x] Illustrative artifacts are labelled; the case record is synthetic (`DEMO-0000`).
-- [x] No institutional names, confidential records or real case data found.
-- [x] Specific methods, findings and outcomes remain marked pending validation.
+## Results and attributions
 
-The automated checks do not replace author review. They verify structure and published wording, not the underlying truth of the author's work.
+| Claim | Public treatment | Open item |
+| --- | --- | --- |
+| LLM evaluation and technical review | Generic description, no platform name | Confirm scope can remain generic |
+| July information pilot | Proposal at the reviewed stage | Confirm pilot status and presentation details |
+| Public Safety assessment | CRISP/UFMG, prison and socioeducational systems of Minas Gerais | Confirm institutional credit wording |
+| Structured database | Collective project result, with the author's contribution bounded to planning, monitoring, oversight and validation | Confirm collective/individual wording |
+| November seminar | Milestone of the Public Safety work | Confirm day, venue and approved public material |
+| Digital Case Management prototype | Conceptual walkthrough, synthetic data | Confirm demonstrated functions and synthetic status |
+| Cognitive firewall | Proposal in development, manuscript revision in December | Confirm editorial status and public links |
+| Frank build | OpenCode and Frank named, no costs or usage metrics | Confirm public naming and omission of metrics |
 
-## Sign-off — author
+## Discretion
 
-- [ ] Author has reviewed the five evidence ledgers.
-- [ ] Any upgraded claim has a recorded source.
-- [ ] No confidential or institutional data is present.
-- [ ] Illustrative artifacts remain labelled.
-- [x] README public URL updated after deployment.
+- The former external platform name is absent from the candidate content, metadata and new screenshots.
+- Version 1.0 and repository history still contain the former name in the old QA chapter and evidence ledger. The old judgment screenshot also displayed it. These locations are recorded in `REVIEW-NOTES.md` without repeating the identifier.
+- CRISP/UFMG is retained only in the authorized Public Safety highlight.
+- No internal system names, queue names, confidential records or real case data are present.
+
+## Language
+
+- English is the primary version.
+- The content model records `availableLocales: ["en"]` and `pendingLocales: ["pt"]`.
+- No language control is exposed because the Portuguese translation is not complete or reviewed.
+- A Portuguese version must translate buttons, accessibility labels and interactive messages before the control can be shown.
+
+## Automated review
+
+- Static suite: 27 checks.
+- Browser suite: 42 checks at seven viewports.
+- Normal and reduced motion checked.
+- Six moments, five themes, keyboard paths, deep links, timeline, walkthrough and judgment exercise checked.
+- No horizontal overflow at 320 px.
+- No site console errors.
+
+## Author sign-off
+
+- [ ] Author has reviewed the six moments and five themes.
+- [ ] Every open date and result is confirmed or removed.
+- [ ] CRISP/UFMG wording and credit are approved.
+- [ ] Technical review wording is approved without platform names.
+- [ ] Frank and OpenCode naming is approved.
+- [ ] Portuguese translation decision is recorded.
+- [ ] Author approves publication.
 
 **Reviewed by:** ____________________  **Date:** ____________
